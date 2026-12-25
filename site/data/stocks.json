@@ -1,5 +1,10 @@
 [
  {
+  "ticker": "JPM",
+  "name": "JPMorgan Chase & Co.",
+  "file": "JPM.json"
+ },
+ {
   "ticker": "CSCO",
   "name": "Cisco Systems, Inc.",
   "file": "CSCO.json"
