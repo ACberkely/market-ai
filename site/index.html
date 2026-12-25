@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Market AI</title>
+<meta name="claude:search" content="A stock forecast page. Choose a stock to see facts about it, the chance of a wild day, a five-group direction forecast with confidence, the reasons, and a track record of past forecasts. White page with teal charts.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--soft:light-dark(#566064,#a3b0b2);--rule:light-dark(#d5dada,#2c383b);--teal:light-dark(#0b5d63,#5cc0c6);--pale:light-dark(#a9c4c6,#3c5f63);--field:light-dark(#0b5d63,#0f3d42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:26px;margin-bottom:14px}
+p{margin:0;max-width:68ch}small,.soft{font-size:14px;color:var(--soft)}a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+svg{display:block;width:100%}svg text{fill:var(--soft);font:13px Inter,sans-serif}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,72px)}
+.line{border-top:1px solid var(--rule)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--field);color:#fff;padding-block:14px!important}
+header .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+header b{font:400 22px "Libre Caslon Text",Georgia,serif}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,button{font:16px Inter,sans-serif;height:44px;border-radius:4px;border:1px solid #ffffff80;background:transparent;color:#fff;padding:0 12px}
+select{max-width:230px}option{color:#14161a;background:#fff}input{width:150px}input::placeholder{color:#d2e3e4}
+button{background:#fff;color:#0b4a4f;font-weight:600;cursor:pointer}header :focus-visible{outline-color:#fff}
+#note{padding-block:12px!important;border-bottom:1px solid var(--rule)}
+</style>
+<header class="band"><div class="in"><b>Market AI</b>
+<form id="find"><label for="pick">Stock</label><select id="pick"></select>
+<input id="type" aria-label="Type a ticker" placeholder="Or type a ticker" autocomplete="off" maxlength="12"><button>Show</button></form></div></header>
+<div class="band" id="note" role="status" hidden><p class="in"></p></div>
+
+<main id="main" hidden>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px clamp(28px,4vw,56px);margin-top:26px}
+.hero .side{border-top:1px solid var(--ink)}.side div{padding:12px 0;border-bottom:1px solid var(--rule)}
+.side strong{display:block;font:400 30px/1.15 "Libre Caslon Text",Georgia,serif}
+#moves{height:300px}@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}#moves{height:230px}}
+</style>
+<section class="band"><div class="in"><h1 id="title"></h1><p class="soft" id="when" style="margin-top:10px"></p>
+<div class="hero"><div><svg id="moves" role="img" aria-label="Daily moves over the last 60 trading days"></svg><small id="read"></small></div>
+<div class="side"><div><strong id="wild"></strong>chance of a wild day</div><div><strong id="usual"></strong>chance on a usual day</div><div><strong id="cut"></strong>counts as wild for this stock, up or down</div></div></div></div></section>
+
+<style>
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:9px 0}
+.bar i{display:block;height:22px;background:var(--pale);border-radius:0 4px 4px 0}.bar.top i{background:var(--teal)}.bar.top{font-weight:600}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.why{list-style:none;margin:6px 0 20px;padding:0}.why li{padding:9px 0;border-top:1px solid var(--rule)}
+</style>
+<section class="band line"><div class="in two"><div><h2 id="dir"></h2><div id="bars"></div><small id="dirnote"></small></div>
+<div><h2>Why the AI thinks so</h2><b>Bumpiness</b><ul class="why" id="whyb"></ul><b>Direction</b><ul class="why" id="whyd"></ul><small>These are the clues the AI used. They don't prove what moves the price.</small></div></div></section>
+
+<style>
+dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}dl div{border-top:1px solid var(--rule);padding:10px 0}
+dt{font-size:14px;color:var(--soft)}dd{margin:0;font-size:19px;overflow-wrap:break-word}dd small{display:block;font-size:13px}
+#year{height:260px}
+</style>
+<section class="band line"><div class="in two"><div><h2 id="about"></h2><dl id="facts"></dl></div>
+<div><h2>Price over the last year</h2><svg id="year" role="img" aria-label="Price over the last year"></svg></div></div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-size:14px;color:var(--soft);font-weight:400}
+th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+@media(max-width:600px){#log thead{display:none}#log tr{display:block;padding:8px 0;border-bottom:1px solid var(--rule)}#log td{display:grid;grid-template-columns:130px minmax(0,1fr);border:0;padding:2px 0}#log td::before{content:attr(data-l);color:var(--soft);font-size:14px}}
+</style>
+<section class="band line"><div class="in two"><div><h2>How good is it?</h2><p class="soft" id="tested" style="margin-bottom:10px"></p>
+<table><thead><tr><th></th><th>AI</th><th id="vs">Simple guess</th></tr></thead><tbody id="test"></tbody></table></div>
+<div><h2>Is the bumpiness forecast honest?</h2><p class="soft" style="margin-bottom:10px">From the same test. If it's honest, the two columns are close.</p>
+<table><thead><tr><th>Test days</th><th>AI said</th><th>Were wild</th></tr></thead><tbody id="honest"></tbody></table></div></div></section>
+
+<section class="band line"><div class="in"><h2>Track record</h2><p class="soft" id="tally" style="margin-bottom:12px"></p>
+<table id="log"><thead><tr><th>Day after</th><th>Wild chance</th><th>Direction forecast</th><th>What happened</th></tr></thead><tbody></tbody></table></div></section>
+</main>
+
+<style>footer{background:var(--field);color:#fff}footer a{color:#fff}footer h2{font-size:24px}ol{margin:0;padding-left:20px}</style>
+<footer class="band"><div class="in two"><div><h2>Study another stock</h2><ol><li>Open the <a id="run">run page on GitHub</a>.</li><li>Press Run workflow and type a ticker.</li><li>Wait a few minutes, then refresh this page.</li></ol></div>
+<div><h2>Please don't trade on this</h2><p>This is a learning project, not money advice. Nobody can reliably predict which way a stock will go.</p></div></div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const svgNS = "http://www.w3.org/2000/svg";
+const draw = (svg, tag, attrs, text) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+const day = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
+const sign = n => (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+let stocks = [], now = null;
+
+// On GitHub Pages, work out the address of the run page from this page's address.
+const owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : null;
+const repo = location.pathname.split("/")[1];
+if (owner && repo) $("run").href = `https://github.com/${owner}/${repo}/actions/workflows/run.yml`;
+
+const load = async name => {
+  if (window.SAMPLE) return window.SAMPLE[name];
+  const r = await fetch("data/" + encodeURIComponent(name), { cache: "no-store" });
+  if (!r.ok) throw new Error(name);
+  return r.json();
+};
+const say = text => { $("note").hidden = !text; $("note").firstElementChild.textContent = text || ""; };
+
+const reasons = (id, list) => $(id).replaceChildren(...list.map(r => make("li",
+  `${r.clue} is ${r.value} (normal: ${r.normal}). It ${r.points >= 0 ? "raised" : "lowered"} the chance by ${Math.abs(r.points)} points.`)));
+
+const rows = (body, list) => body.replaceChildren(...list.map(cells => { const tr = make("tr"); cells.forEach(c => tr.append(make("td", c))); return tr; }));
+
+function drawMoves() {
+  const svg = $("moves"), w = svg.clientWidth, h = svg.clientHeight; if (!w || !now) return;
+  svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const f = now.forecasts.at(-1), big = f.big, top = Math.max(big * 1.3, ...now.moves.map(m => Math.abs(m[1])));
+  const mid = h / 2, y = v => mid - v / top * (mid - 12), left = 52, step = (w - left) / now.moves.length;
+  for (const v of [big, 0, -big]) {
+    draw(svg, "line", { x1: left, x2: w, y1: y(v), y2: y(v), stroke: "var(--rule)", "stroke-dasharray": v ? "4 4" : "none" });
+    draw(svg, "text", { x: 0, y: y(v) + 4 }, v ? (v > 0 ? "+" : "") + v + "%" : "0%");
+  }
+  now.moves.forEach(([d, m], i) => {
+    const x = left + i * step;
+    draw(svg, "rect", { x: x + 1, width: Math.max(step - 2, 1), y: Math.min(y(m), mid), height: Math.max(Math.abs(y(m) - mid), 1), fill: Math.abs(m) > big ? "var(--teal)" : "var(--pale)" });
+    const hit = draw(svg, "rect", { x, width: step, y: 0, height: h, fill: "transparent" });
+    hit.addEventListener("pointerenter", () => $("read").textContent = `${day(d)}: ${sign(m)}`);
+  });
+}
+function drawYear() {
+  const svg = $("year"), w = svg.clientWidth, h = svg.clientHeight; if (!w || !now) return;
+  svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const p = now.year.map(d => d[1]), lo = Math.min(...p), hi = Math.max(...p), left = 62;
+  const x = i => left + i / (p.length - 1) * (w - left - 4), y = v => 12 + (hi - v) / (hi - lo || 1) * (h - 48);
+  for (const v of [hi, (hi + lo) / 2, lo]) {
+    draw(svg, "line", { x1: left, x2: w, y1: y(v), y2: y(v), stroke: "var(--rule)" });
+    draw(svg, "text", { x: 0, y: y(v) + 4 }, v.toLocaleString("en-US", { maximumFractionDigits: v < 100 ? 2 : 0 }));
+  }
+  draw(svg, "polyline", { points: p.map((v, i) => `${x(i)},${y(v)}`).join(" "), fill: "none", stroke: "var(--teal)", "stroke-width": 2, "stroke-linejoin": "round" });
+  draw(svg, "text", { x: left, y: h - 6 }, day(now.year[0][0]));
+  draw(svg, "text", { x: w - 2, y: h - 6, "text-anchor": "end" }, day(now.year.at(-1)[0]));
+}
+
+function show(data) {
+  now = data;
+  const f = data.forecasts.at(-1), k = data.facts, s = data.scores;
+  const mood = f.wild_chance > 50 ? "is likely to have a wild day" : f.wild_chance > f.wild_usual ? "looks bumpier than usual" : "looks calm";
+  $("title").textContent = `${k.name} ${mood}`;
+  $("when").textContent = `Forecast for the next trading day after ${day(f.prices_through)}`;
+  $("wild").textContent = Math.round(f.wild_chance) + "%"; $("usual").textContent = Math.round(f.wild_usual) + "%";
+  $("cut").textContent = `Over ${f.big}%`;
+  $("read").textContent = "Each bar is one day's move. Bars that cross a dashed line were wild days. Point at or tap a bar to see its date.";
+
+  $("dir").textContent = `Most likely direction: ${f.direction}`;
+  const most = Math.max(...Object.values(f.chances));
+  $("bars").replaceChildren(...Object.entries(f.chances).map(([g, c]) => {
+    const row = make("div", null, "bar" + (g === f.direction ? " top" : "")), track = make("span"), bar = make("i");
+    bar.style.width = c / most * 100 + "%"; track.append(bar); row.append(make("span", g), track, make("span", Math.round(c) + "%")); return row;
+  }));
+  $("dirnote").textContent = `Flat means within ${f.flat}% either way. Big means more than ${f.big}%.`;
+  reasons("whyb", f.why_bumpy); reasons("whyd", f.why_direction);
+
+  $("about").textContent = `About ${data.ticker}`;
+  const money = n => n.toLocaleString("en-US", { maximumFractionDigits: 2 }) + (k.currency ? " " + k.currency : "");
+  const short = n => n >= 1e12 ? (n / 1e12).toFixed(2) + " trillion" : n >= 1e9 ? (n / 1e9).toFixed(1) + " billion" : (n / 1e6).toFixed(0) + " million";
+  const facts = [["Last price", money(k.price)], ["Change over the last year", (k.year_change > 0 ? "+" : "") + k.year_change + "%"],
+    ["Highest close in a year", money(k.year_high)], ["Lowest close in a year", money(k.year_low)],
+    ["Typical daily move", k.typical_move + "%", "up or down"],
+    k.market_cap && ["Company value", short(k.market_cap), "price of all its shares added up"],
+    k.pe && ["P/E ratio", k.pe.toFixed(1), "price compared with a year of profit"],
+    k.sector && ["Sector", k.sector], k.industry && ["Industry", k.industry]].filter(Boolean);
+  $("facts").replaceChildren(...facts.map(([a, b, c]) => { const d = make("div"), dd = make("dd", b); if (c) dd.append(make("small", c)); d.append(make("dt", a), dd); return d; }));
+
+  $("tested").textContent = `Tested on ${s.days} days it had never seen, ${day(s.from)} to ${day(s.to)}. The simple guess always picks the most common group.`;
+  $("vs").textContent = "Simple way";
+  rows($("test"), [["Right direction, out of 5 groups", s.direction_ai + "%", s.direction_simple + "% (simple guess)"],
+    ["What a pretend $1,000 became", "$" + s.ai_money.toLocaleString("en-US"), "$" + s.hold_money.toLocaleString("en-US") + " (buy and hold)"]]);
+  rows($("honest"), [["Calmest quarter", s.calmest_said + "%", s.calmest_happened + "%"], ["Riskiest quarter", s.riskiest_said + "%", s.riskiest_happened + "%"]]);
+
+  const done = data.forecasts.filter(x => x.happened);
+  $("tally").textContent = done.length
+    ? `Finished forecasts: ${done.length}. Right direction: AI ${done.filter(x => x.happened.group === x.direction).length}, simple guess ${done.filter(x => x.happened.group === x.simple_guess).length}. Wild days: the AI expected about ${(done.reduce((t, x) => t + x.wild_chance, 0) / 100).toFixed(1)}, and ${done.filter(x => x.happened.wild).length} happened.`
+    : "No forecast has finished yet. Results are filled in the next time this stock is run.";
+  const names = ["Day after", "Wild chance", "Direction", "Happened"];
+  rows($("log").tBodies[0], data.forecasts.slice().reverse().map(x => [day(x.prices_through), Math.round(x.wild_chance) + "%",
+    `${x.direction} (${Math.round(x.chances[x.direction])}%)`,
+    x.happened ? `${sign(x.happened.move)}, ${x.happened.group}${x.happened.wild ? ", wild" : ""}: ${x.happened.group === x.direction ? "right" : "wrong"}` : "Waiting"]));
+  for (const tr of $("log").tBodies[0].rows) [...tr.cells].forEach((c, i) => c.dataset.l = names[i]);
+  $("main").hidden = false; drawMoves(); drawYear();
+}
+
+const intro = window.SAMPLE ? "Preview made with old prices (up to the end of 2018), so this is not a current forecast." : "";
+async function choose(ticker) {
+  const s = stocks.find(x => x.ticker === ticker);
+  if (!s) return say(`${ticker} hasn't been studied yet. Use the steps at the bottom of the page to run it.`);
+  try { show(await load(s.file)); say(intro); $("pick").value = ticker; }
+  catch { say("That forecast didn't load. Refresh the page to try again."); }
+}
+$("pick").addEventListener("change", e => choose(e.target.value));
+$("find").addEventListener("submit", e => { e.preventDefault(); const t = $("type").value.trim().toUpperCase(); if (t) choose(t); });
+const sizes = new ResizeObserver(() => { drawMoves(); drawYear(); }); sizes.observe($("moves")); sizes.observe($("year"));
+
+load("stocks.json").then(list => {
+  stocks = list;
+  if (!list.length) { $("find").hidden = true; return say("No forecasts yet. Follow the steps below to run your first one."); }
+  $("pick").replaceChildren(...list.map(s => { const o = make("option", `${s.ticker}: ${s.name}`); o.value = s.ticker; return o; }));
+  choose(list[0].ticker);
+}).catch(() => say("The forecasts didn't load. Refresh the page to try again."));
+}
+</script>
+</body>
+</html>
