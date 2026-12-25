@@ -1,5 +1,10 @@
 [
  {
+  "ticker": "CSCO",
+  "name": "Cisco Systems, Inc.",
+  "file": "CSCO.json"
+ },
+ {
   "ticker": "SPY",
   "name": "State Street SPDR S&P 500 ETF Trust",
   "file": "SPY.json"
