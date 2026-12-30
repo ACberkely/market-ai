@@ -4,7 +4,8 @@ Pick a stock, and this program:
   1. downloads about 15 years of prices
   2. trains two AI models and tests them on days they have never seen
   3. makes a 4-layer forecast for the next trading day
-  4. saves everything in site/data so the website can show it
+  4. makes an in-depth analysis and a one-year practice plan (see analysis.py)
+  5. saves everything in site/data so the website can show it
 
 Run it with:   python market_ai.py AAPL
 This is a learning project, not money advice.
@@ -23,6 +24,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, log_loss
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+
+from analysis import deep_analysis, year_plan
 
 DATA_FOLDER = Path(__file__).parent / "site" / "data"
 GROUPS = ["big drop", "small drop", "flat", "small rise", "big rise"]
@@ -61,7 +64,7 @@ def download_facts(ticker):
     except Exception as problem:
         print("No company facts this time:", problem)
         info = {}
-    return {
+    facts = {
         "name": info.get("longName") or info.get("shortName") or ticker,
         "kind": info.get("quoteType"),
         "sector": info.get("sector"),
@@ -70,6 +73,18 @@ def download_facts(ticker):
         "pe": info.get("trailingPE"),
         "currency": info.get("currency") or "USD",
     }
+    return facts, info
+
+
+def download_market():
+    """S&P 500 prices to compare with. If Yahoo doesn't answer, we carry on without them."""
+    try:
+        start = (pd.Timestamp.now() - pd.DateOffset(years=6)).strftime("%Y-%m-%d")
+        data = yf.Ticker("SPY").history(start=start, auto_adjust=False).dropna(subset=["Close", "Adj Close"])
+        return data if len(data) > 0 else None
+    except Exception as problem:
+        print("No S&P 500 prices this time:", problem)
+        return None
 
 
 # ---------- Step 2: make the clues ----------
@@ -237,12 +252,14 @@ def main(ticker):
         sys.exit("That doesn't look like a ticker. Try something like AAPL or SPY.")
     print("Studying", ticker, "...")
     prices = download_prices(ticker).dropna(subset=["Close", "Adj Close"])
-    facts = download_facts(ticker)
+    facts, info = download_facts(ticker)
+    market = None if ticker == "SPY" else download_market()
     forecast, scores = study(prices)
 
     file_name = ticker.replace("^", "_") + ".json"
     old_file = DATA_FOLDER / file_name
-    forecasts = json.loads(old_file.read_text())["forecasts"] if old_file.exists() else []
+    saved = json.loads(old_file.read_text()) if old_file.exists() else {}
+    forecasts = saved.get("forecasts", [])
     forecasts = score_old_forecasts(forecasts, prices)
     # Never replace a forecast that was already made. That would be cheating.
     if forecast["prices_through"] not in [f["prices_through"] for f in forecasts]:
@@ -258,6 +275,8 @@ def main(ticker):
     moves = (prices["Adj Close"].pct_change() * 100).iloc[-60:]
     save(file_name, {
         "ticker": ticker, "facts": facts, "scores": scores, "forecasts": forecasts,
+        "analysis": deep_analysis(prices, market, info),
+        "plan": year_plan(prices, facts["kind"], saved.get("plan")),
         "moves": [[str(d.date()), round(float(m), 2)] for d, m in moves.items()],
         "year": [[str(d.date()), round(float(p), 2)] for d, p in year.items()],
     })

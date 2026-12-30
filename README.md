@@ -7,6 +7,11 @@ Pick a stock, press a button, and an AI makes a 4-layer forecast for the next tr
 3. **Confidence:** the chance of each one
 4. **Reasons:** the clues that mattered most
 
+Two bigger sections go further:
+
+- **In-depth analysis:** checks the trend, growth, profit, price tag and risk, and compares the stock with the S&P 500.
+- **One-year plan:** a medium-risk practice plan with dates, amounts and rules, tested on past years. A plan stays the same until its year is over, so the website can show how it's really doing.
+
 The website also shows facts about the stock and keeps a track record of every forecast, including the wrong ones.
 
 **This is a learning project, not money advice.** Direction is very hard to predict, and the AI often loses to a simple guess. Bumpiness is easier, because wild days tend to come in clusters.
@@ -28,6 +33,7 @@ There is no schedule. It only runs when you ask.
 | File | Job |
 |---|---|
 | `market_ai.py` | downloads prices, trains the AI, tests it and saves the forecast |
+| `analysis.py` | makes the in-depth analysis and the one-year plan |
 | `site/index.html` | the website |
 | `site/data/` | saved forecasts |
 | `.github/workflows/run.yml` | the agent that runs when you press the button |
