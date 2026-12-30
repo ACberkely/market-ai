@@ -148,7 +148,28 @@ GOOD_WORDS = r"\b(beats?|surges?|soars?|jumps?|gains?|rall(?:y|ies)|rises?|recor
 BAD_WORDS = r"\b(miss(?:es)?|falls?|drops?|plunges?|sinks?|slumps?|slides?|cuts?|downgrade[sd]?|lawsuit|sues|probe|recalls?|weak|warns?|warning|loss(?:es)?|layoffs?|fears?|bearish|tumbles?|risks?|crash(?:es)?)\b"
 
 
-def read_news(items):
+COMPANY_WORDS = {"inc", "inc.", "corp", "corp.", "corporation", "company", "co", "co.", "&", "and", "plc", "ltd", "ltd.",
+                 "limited", "holdings", "group", "systems", "platforms", "technologies", "the", "n.v.", "s.a.", "com"}
+COMMON_WORDS = {"union", "southern", "general", "american", "united", "bank", "first", "home", "applied", "advanced", "goldman", "texas"}
+
+
+def names_company(title, ticker, name):
+    """Is this headline about the company? Yahoo mixes in plenty of stories about others."""
+    words = [w for w in name.replace(",", "").replace(".com", "").split() if w.lower() not in COMPANY_WORDS]
+    if not words:
+        return True
+    if len(words) > 1 and (len(words[0]) < 5 or words[0].lower() in COMMON_WORDS):
+        short = " ".join(words[:2])                # Eli Lilly, Union Pacific
+    elif words[0].lower() in COMMON_WORDS:
+        short = words[0] + " Co"                   # Southern Co
+    else:
+        short = words[0]                           # Cisco, NVIDIA, Visa
+    if re.search(r"\b" + re.escape(short), title, re.I):
+        return True
+    return re.search(r"\(" + re.escape(ticker) + r"\)" + (r"|\b" + re.escape(ticker) + r"\b" if len(ticker) > 2 else ""), title) is not None
+
+
+def read_news(items, ticker, name, fund):
     """Tidy up Yahoo's headlines and guess each one's topic and tone from its words."""
     news = []
     for item in items or []:
@@ -156,6 +177,8 @@ def read_news(items):
         title = (item.get("title") or "").strip()
         link = ((item.get("clickThroughUrl") or {}).get("url") or (item.get("canonicalUrl") or {}).get("url") or "")
         if not title or not link.startswith("https://") or title in [n["title"] for n in news]:
+            continue
+        if not fund and not names_company(title, ticker, name):
             continue
         words = title.lower()
         good, bad = len(re.findall(GOOD_WORDS, words)), len(re.findall(BAD_WORDS, words))

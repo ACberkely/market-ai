@@ -249,7 +249,7 @@ const AREAS = { trend: ["Long-term trend", "price"], market: ["Against the S&P 5
 
 function showOverview(data) {
   const k = data.facts, big = n => n >= 1e12 ? (n / 1e12).toFixed(2) + " trillion" : n >= 1e9 ? (n / 1e9).toFixed(1) + " billion" : (n / 1e6).toFixed(0) + " million";
-  $("does").textContent = k.does || (k.kind === "ETF" ? "This is a fund: one purchase buys a small piece of everything it holds." : "Yahoo didn't send a description this time.");
+  $("does").textContent = k.kind === "ETF" ? "This is a fund. One purchase buys a small piece of everything it holds." : k.does || "Yahoo didn't send a description this time.";
   cards($("facts"), [["Last price", k.price.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + k.currency], k.market_cap && ["Company value", big(k.market_cap), "price of all its shares added up"],
     k.sector && ["Sector", k.sector], k.industry && ["Industry", k.industry], data.analysis.next_report && ["Next earnings report", day(data.analysis.next_report), "the price often jumps around this day"]]);
   rows($("score"), Object.entries(data.analysis.looks).map(([area, look]) => { const a = make("a", "See why"); a.href = `#${data.ticker}/${AREAS[area][1]}`; a.setAttribute("aria-label", "See why: " + AREAS[area][0]); return [AREAS[area][0], tag(LOOKS[look], look), a]; }));
@@ -309,7 +309,7 @@ function showNews(data) {
   const list = data.news || [], n = t => list.filter(x => x.tone === t).length, count = {};
   list.forEach(x => count[x.topic] = (count[x.topic] || 0) + 1);
   const top = Object.entries(count).filter(([t]) => t !== "General").sort((a, b) => b[1] - a[1])[0];
-  $("newssum").textContent = list.length ? `Of ${list.length} recent headlines, ${n("good")} sound good, ${n("bad")} sound bad and the other ${n("neutral")} neutral.${top && top[1] > 1 ? ` The most common topic is ${top[0].toLowerCase()}.` : ""}` : "Yahoo didn't send any headlines this time.";
+  $("newssum").textContent = list.length ? `${data.facts.kind === "EQUITY" ? "" : "A fund has little news of its own, so these are general market stories. "}Of ${list.length} recent headlines, ${n("good")} sound good, ${n("bad")} sound bad and the other ${n("neutral")} neutral.${top && top[1] > 1 ? ` The most common topic is ${top[0].toLowerCase()}.` : ""}` : "Yahoo had no recent headlines that name this company.";
   $("news").replaceChildren(...list.map(x => headline(x.title, x.link, [x.source, x.date && day(x.date), x.topic].filter(Boolean).join(", "), tag({ good: "Sounds good", bad: "Sounds bad", neutral: "Neutral" }[x.tone], x.tone))));
 }
 

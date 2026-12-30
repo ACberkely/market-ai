@@ -69,9 +69,9 @@ def first_sentences(text, most=350):
     return text[:end + 1] if end > 80 else text[:most].rsplit(" ", 1)[0] + "..."
 
 
-def download_news(ticker):
+def download_news(ticker, facts):
     try:
-        return read_news(yf.Ticker(ticker).get_news(count=15))
+        return read_news(yf.Ticker(ticker).get_news(count=60), ticker, facts["name"], facts["kind"] != "EQUITY")
     except Exception as problem:
         print("No news this time:", problem)
         return []
@@ -300,7 +300,7 @@ def study_stock(ticker, market, front=True):
     save(file_name, {
         "ticker": ticker, "facts": facts, "scores": scores, "forecasts": forecasts,
         "analysis": deep_analysis(prices, None if ticker == "SPY" else market, info),
-        "news": download_news(ticker),
+        "news": download_news(ticker, facts),
         "moves": [[str(d.date()), round(float(m), 2)] for d, m in moves.items()],
         "year": [[str(d.date()), round(float(p), 2)] for d, p in year.items()],
     })
