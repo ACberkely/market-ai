@@ -4,10 +4,12 @@ Pick a stock, and this program:
   1. downloads about 15 years of prices
   2. trains two AI models and tests them on days they have never seen
   3. makes a 4-layer forecast for the next trading day
-  4. makes an in-depth analysis and a one-year practice plan (see analysis.py)
+  4. looks closely at the price, the business, the risk and the news (see analysis.py)
   5. saves everything in site/data so the website can show it
 
 Run it with:   python market_ai.py AAPL
+Several:       python market_ai.py AAPL TSLA SPY
+The big plan:  python market_ai.py PLAN      (see portfolio.py)
 This is a learning project, not money advice.
 """
 import json
@@ -25,7 +27,8 @@ from sklearn.metrics import accuracy_score, log_loss
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from analysis import deep_analysis, year_plan
+from analysis import deep_analysis, read_news
+from portfolio import make_portfolio
 
 DATA_FOLDER = Path(__file__).parent / "site" / "data"
 GROUPS = ["big drop", "small drop", "flat", "small rise", "big rise"]
@@ -57,6 +60,23 @@ def download_prices(ticker):
     return data
 
 
+def first_sentences(text, most=350):
+    """The start of the company's description, cut at the end of a sentence."""
+    text = " ".join((text or "").split())
+    if len(text) <= most:
+        return text or None
+    end = text.rfind(". ", 0, most)
+    return text[:end + 1] if end > 80 else text[:most].rsplit(" ", 1)[0] + "..."
+
+
+def download_news(ticker):
+    try:
+        return read_news(yf.Ticker(ticker).get_news(count=15))
+    except Exception as problem:
+        print("No news this time:", problem)
+        return []
+
+
 def download_facts(ticker):
     """Facts about the company. If Yahoo doesn't answer, we carry on without them."""
     try:
@@ -70,7 +90,7 @@ def download_facts(ticker):
         "sector": info.get("sector"),
         "industry": info.get("industry"),
         "market_cap": info.get("marketCap"),
-        "pe": info.get("trailingPE"),
+        "does": first_sentences(info.get("longBusinessSummary")),
         "currency": info.get("currency") or "USD",
     }
     return facts, info
@@ -246,51 +266,71 @@ def save(name, content):
     (DATA_FOLDER / name).write_text(json.dumps(content, indent=1, allow_nan=False))
 
 
-def main(ticker):
-    ticker = ticker.strip().upper()
+def add_to_menu(ticker, name, file_name, front):
+    """The list of stocks for the website's menu"""
+    list_file = DATA_FOLDER / "stocks.json"
+    stocks = json.loads(list_file.read_text()) if list_file.exists() else []
+    entry = {"ticker": ticker, "name": name, "file": file_name}
+    if front or ticker not in [s["ticker"] for s in stocks]:
+        stocks = [s for s in stocks if s["ticker"] != ticker]
+        stocks = [entry] + stocks if front else stocks + [entry]
+    save("stocks.json", stocks)
+
+
+def study_stock(ticker, market, front=True):
+    """Do everything for one stock and save its page."""
     if not re.fullmatch(r"[A-Z0-9^][A-Z0-9.\-]{0,11}", ticker):
-        sys.exit("That doesn't look like a ticker. Try something like AAPL or SPY.")
+        sys.exit(f"{ticker[:20]} doesn't look like a ticker. Try something like AAPL or SPY.")
     print("Studying", ticker, "...")
     prices = download_prices(ticker).dropna(subset=["Close", "Adj Close"])
     facts, info = download_facts(ticker)
-    market = None if ticker == "SPY" else download_market()
     forecast, scores = study(prices)
 
     file_name = ticker.replace("^", "_") + ".json"
     old_file = DATA_FOLDER / file_name
-    saved = json.loads(old_file.read_text()) if old_file.exists() else {}
-    forecasts = saved.get("forecasts", [])
+    forecasts = json.loads(old_file.read_text())["forecasts"] if old_file.exists() else []
     forecasts = score_old_forecasts(forecasts, prices)
     # Never replace a forecast that was already made. That would be cheating.
     if forecast["prices_through"] not in [f["prices_through"] for f in forecasts]:
         forecasts.append(forecast)
 
     year = prices["Close"].iloc[-252:]
-    facts.update({
-        "price": round(float(year.iloc[-1]), 2),
-        "year_high": round(float(year.max()), 2), "year_low": round(float(year.min()), 2),
-        "year_change": round(float(year.iloc[-1] / year.iloc[0] - 1) * 100, 1),
-        "typical_move": round(float(prices["Adj Close"].pct_change().iloc[-252:].abs().median()) * 100, 2),
-    })
+    facts["price"] = round(float(year.iloc[-1]), 2)
     moves = (prices["Adj Close"].pct_change() * 100).iloc[-60:]
     save(file_name, {
         "ticker": ticker, "facts": facts, "scores": scores, "forecasts": forecasts,
-        "analysis": deep_analysis(prices, market, info),
-        "plan": year_plan(prices, facts["kind"], saved.get("plan")),
+        "analysis": deep_analysis(prices, None if ticker == "SPY" else market, info),
+        "news": download_news(ticker),
         "moves": [[str(d.date()), round(float(m), 2)] for d, m in moves.items()],
         "year": [[str(d.date()), round(float(p), 2)] for d, p in year.items()],
     })
+    add_to_menu(ticker, facts["name"], file_name, front)
+    print(f"  Direction: {forecast['direction']}. Chance of a wild day: {forecast['wild_chance']}%")
 
-    # The list of stocks for the website's menu
-    list_file = DATA_FOLDER / "stocks.json"
-    stocks = json.loads(list_file.read_text()) if list_file.exists() else []
-    stocks = [s for s in stocks if s["ticker"] != ticker]
-    save("stocks.json", [{"ticker": ticker, "name": facts["name"], "file": file_name}] + stocks)
 
-    print("Forecast for the trading day after", forecast["prices_through"])
-    print("  Direction:", forecast["direction"], forecast["chances"])
-    print(f"  Chance of a wild day: {forecast['wild_chance']}% (usual: {forecast['wild_usual']}%)")
+def main(words):
+    tickers = list(dict.fromkeys(re.split(r"[\s,]+", " ".join(words).strip().upper())))
+    plan = tickers == ["PLAN"]
+    market = download_market()
+    if plan:
+        old_file = DATA_FOLDER / "portfolio.json"
+        portfolio = make_portfolio(json.loads(old_file.read_text()) if old_file.exists() else None)
+        save("portfolio.json", portfolio)
+        # Study everything in the plan too, except the cash fund, which barely moves.
+        tickers = [h["ticker"] for p in portfolio["parts"] for h in p["holdings"] if p["key"] != "cash"]
+    elif len(tickers) > 20:
+        sys.exit("That's a lot at once. Try 20 tickers or fewer.")
+
+    failed = []
+    for ticker in tickers:
+        try:
+            study_stock(ticker, market, front=not plan)
+        except (SystemExit, ValueError, KeyError, IndexError) as problem:     # one bad ticker shouldn't stop the rest
+            print(f"Skipped {ticker}: {problem}")
+            failed.append(ticker)
+    if len(failed) == len(tickers):
+        sys.exit("Nothing could be studied. Check the tickers, or try again later.")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "SPY")
+    main(sys.argv[1:] or ["SPY"])

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Market AI</title>
-<meta name="claude:search" content="A stock forecast page. Choose a stock to see facts about it, the chance of a wild day, a five-group direction forecast with confidence, the reasons, and a track record of past forecasts. White page with teal charts.">
+<meta name="claude:search" content="A stock forecast page. Choose a stock to see its price, business, risk, news and next-day forecast, or open a one-year plan for $20 million of pretend money. White page with teal charts.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap">
 <style>
@@ -13,7 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,52px)}h2{font-size:26px;margin-bottom:14px}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:28px;margin-bottom:14px}
 p{margin:0;max-width:68ch}small,.soft{font-size:14px;color:var(--soft)}a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 svg{display:block;width:100%}svg text{fill:var(--soft);font:13px Inter,sans-serif}
@@ -25,106 +25,98 @@ svg{display:block;width:100%}svg text{fill:var(--soft);font:13px Inter,sans-seri
 <body>
 <style>
 header{background:var(--field);color:#fff;padding-block:14px!important}
-header .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+header .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
 header b{font:400 22px "Libre Caslon Text",Georgia,serif}
+header nav{display:flex;gap:4px 20px;margin-right:auto}header nav a{color:#fff;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}header nav a[aria-current]{border-color:#fff}
 form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 select,input,button{font:16px Inter,sans-serif;height:44px;border-radius:4px;border:1px solid #ffffff80;background:transparent;color:#fff;padding:0 12px}
-select{max-width:230px}option{color:#14161a;background:#fff}input{width:150px}input::placeholder{color:#d2e3e4}
+select{max-width:230px}option{color:#14161a;background:#fff}#type{width:150px}#type::placeholder{color:#d2e3e4}
 button{background:#fff;color:#0b4a4f;font-weight:600;cursor:pointer}header :focus-visible{outline-color:#fff}
 #note{padding-block:12px!important;border-bottom:1px solid var(--rule)}
-</style>
-<header class="band"><div class="in"><b>Market AI</b>
-<form id="find"><label for="pick">Stock</label><select id="pick"></select>
-<input id="type" aria-label="Type a ticker" placeholder="Or type a ticker" autocomplete="off" maxlength="12"><button>Show</button></form></div></header>
-<div class="band" id="note" role="status" hidden><p class="in"></p></div>
-
-<main id="main" hidden>
-<style>
-.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px clamp(28px,4vw,56px);margin-top:26px}
-.hero .side{border-top:1px solid var(--ink)}.side div{padding:12px 0;border-bottom:1px solid var(--rule)}
-.side strong{display:block;font:400 30px/1.15 "Libre Caslon Text",Georgia,serif}
-#moves{height:300px}@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}#moves{height:230px}}
-</style>
-<section class="band"><div class="in"><h1 id="title"></h1><p class="soft" id="when" style="margin-top:10px"></p><nav class="jump" aria-label="Jump to"><a href="#deep">In-depth analysis</a><a href="#planpart">One-year plan</a></nav>
-<div class="hero"><div><svg id="moves" role="img" aria-label="Daily moves over the last 60 trading days"></svg><small id="read"></small></div>
-<div class="side"><div><strong id="wild"></strong>chance of a wild day</div><div><strong id="usual"></strong>chance on a usual day</div><div><strong id="cut"></strong>counts as wild for this stock, up or down</div></div></div></div></section>
-
-<style>
+[hidden]{display:none!important}
+.tabs{display:flex;gap:0 26px;overflow-x:auto;border-bottom:1px solid var(--rule);margin-top:24px}
+.tabs a{color:var(--soft);text-decoration:none;padding:10px 0;white-space:nowrap;border-bottom:3px solid transparent;flex:none}.tabs a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--teal)}
+.part{padding-top:30px}h3{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:0 0 8px}.gap{margin-top:32px}.lead{margin-bottom:22px}
+.title{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px}.title h2{margin:0}
+.tag{display:inline-block;padding:1px 9px;border-radius:4px;font-size:14px;border:1px solid var(--teal);white-space:nowrap}
+.tag.good{background:var(--field);color:#fff}.tag.bad{border-style:dashed}.tag.neutral{border-color:var(--rule);color:var(--soft)}
+dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}dl.wide{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}dl div{border-top:1px solid var(--rule);padding:10px 0}
+dt{font-size:14px;color:var(--soft)}dd{margin:0;font-size:19px;overflow-wrap:break-word}dd small{display:block;font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-size:14px;color:var(--soft);font-weight:400}
+th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}td small{display:block}
+.chart{height:260px}#moves{height:240px}
 .bar{display:grid;grid-template-columns:92px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:9px 0}
 .bar i{display:block;height:22px;background:var(--pale);border-radius:0 4px 4px 0}.bar.top i{background:var(--teal)}.bar.top{font-weight:600}
 .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.why{list-style:none;margin:6px 0 20px;padding:0}.why li{padding:12px 0;border-top:1px solid var(--rule)}
-.why .soft{display:block}
+.why{list-style:none;margin:6px 0 20px;padding:0}.why li{padding:12px 0;border-top:1px solid var(--rule)}.why .soft{display:block}
 .push{display:block;height:8px;margin:8px 0 6px;position:relative;background:linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat}
 .push i{position:absolute;top:0;height:8px;background:var(--teal)}.push i.up{left:50%;border-radius:0 4px 4px 0}.push i.down{right:50%;background:var(--pale);border-radius:4px 0 0 4px}
+.yr{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:10px;align-items:center}.yr>span:last-child{text-align:right;font-variant-numeric:tabular-nums}.yr .push,.yr .push i{height:14px}.yr .push{margin:5px 0}
 .head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}.short{margin:4px 0 10px}
-details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;color:var(--teal);font-weight:600;padding:10px 0}
-details p{margin-bottom:10px}
+details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;color:var(--teal);font-weight:600;padding:10px 0}details p{margin-bottom:10px}
+.news{list-style:none;margin:0;padding:0}.news li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule)}.news small{grid-column:1/-1}.news .tag{align-self:start}#steps td:first-child{white-space:nowrap;padding-right:18px}
+.num td:nth-child(n+2),.num th:nth-child(n+2){text-align:right;padding:9px 0 9px 12px}
+.money{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:18px 0}.money input{color:var(--ink);border-color:var(--soft);width:180px}
+.mix{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:12px 0;border-top:1px solid var(--rule)}.mix b{font-weight:600}.mix .track{grid-column:1/-1;height:10px;margin:4px 0}.mix .track i{display:block;height:10px;background:var(--teal);border-radius:0 4px 4px 0}.mix p{grid-column:1/-1}
+.rules{padding-left:20px;margin:0}.rules li{margin-bottom:10px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){#log thead{display:none}#log tr{display:block;padding:8px 0;border-bottom:1px solid var(--rule)}#log td{display:grid;grid-template-columns:130px minmax(0,1fr);border:0;padding:2px 0}#log td::before{content:attr(data-l);color:var(--soft);font-size:14px}
+#picks table{min-width:640px}}
 </style>
-<section class="band line"><div class="in two"><div><h2 id="dir"></h2><div id="bars"></div><small id="dirnote"></small>
-<div class="head" style="margin-top:28px"><b>Why the AI picked this direction</b><span class="soft" id="strongd"></span></div><p class="short" id="shortd"></p><ul class="why" id="whyd"></ul></div>
-<div><h2>How bumpy will it be?</h2><p class="soft" style="margin-bottom:18px">Bars to the right mean the clue raised the chance. Bars to the left mean it lowered it. Longer bars matter more.</p>
-<div class="head"><b>Why it expects this much bumpiness</b><span class="soft" id="strongb"></span></div><p class="short" id="shortb"></p><ul class="why" id="whyb"></ul>
-<details><summary>What does this mean?</summary><p>For each clue, the AI asks "what if this were normal?" It swaps in the stock's normal number and checks how much its answer changes. A big change means the clue mattered.</p><div id="terms"></div>
-<p>The clues overlap, so their effects don't add up exactly. They show what the AI noticed, not what makes the price move. The AI never sees news or company profits.</p></details></div></div></section>
+<header class="band"><div class="in"><b>Market AI</b><nav aria-label="Main"><a href="#" id="navstock">Stocks</a><a href="#plan" id="navplan">$20 million plan</a></nav>
+<form id="find"><label for="pick">Stock</label><select id="pick"></select>
+<input id="type" aria-label="Type a ticker" placeholder="Or type a ticker" autocomplete="off" maxlength="12"><button>Show</button></form></div></header>
+<div class="band" id="note" role="status" hidden><p class="in"><span></span> <a hidden></a></p></div>
 
-<style>
-dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}dl div{border-top:1px solid var(--rule);padding:10px 0}
-dt{font-size:14px;color:var(--soft)}dd{margin:0;font-size:19px;overflow-wrap:break-word}dd small{display:block;font-size:13px}
-#year{height:260px}
-</style>
-<section class="band line"><div class="in two"><div><h2 id="about"></h2><dl id="facts"></dl></div>
-<div><h2>Price over the last year</h2><svg id="year" role="img" aria-label="Price over the last year"></svg></div></div></section>
+<main id="stock" class="band" hidden><div class="in"><h1 id="title"></h1><p class="soft" id="when" style="margin-top:10px"></p>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
 
-<style>
-.chart{height:240px}.gap{margin-top:32px}h3{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:0 0 8px}
-.lead{margin-bottom:22px}td b{font-weight:600}
-.checks td:first-child{width:24%}.checks td:nth-child(2){width:18%}
-.tag{display:inline-block;padding:1px 9px;border-radius:4px;font-size:14px;border:1px solid var(--teal);white-space:nowrap}
-.tag.good{background:var(--field);color:#fff}.tag.bad{border-style:dashed}
-.yr{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:10px;align-items:center}.yr>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.yr .push i,.yr .push{height:14px}.yr .push{margin:5px 0}
-.jump{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px}
-.money{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:18px 0}.money input{color:var(--ink);border-color:var(--soft);width:140px}
-.rules{padding-left:20px}.rules li{margin-bottom:8px}
-.steps td:nth-child(n+3),.steps th:nth-child(n+3){text-align:right;padding-left:10px;padding-right:0}
-@media(max-width:600px){.checks thead{display:none}.checks tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--rule);padding:10px 0}.checks td{border:0;padding:0;width:auto!important}.checks td:last-child{grid-column:1/-1;padding-top:4px}
-.steps thead{display:none}.steps tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.steps td{display:block;border:0;padding:0}.steps td:nth-child(n+3){display:flex;justify-content:space-between;text-align:right;padding:2px 0}.steps td:nth-child(n+3)::before{content:attr(data-l);color:var(--soft);font-size:14px}}
-</style>
-<section class="band line" id="deep"><div class="in"><h2 id="deeptitle"></h2><p class="lead" id="deepsum"></p>
-<div id="deepbody"><table class="checks"><thead><tr><th>What we checked</th><th>How it looks</th><th>Why</th></tr></thead><tbody id="checks"></tbody></table>
-<div class="two gap"><div><h3>What it gained or lost, with dividends</h3><table><thead><tr><th>Over the last</th><th id="own"></th><th id="other">S&amp;P 500 (SPY)</th></tr></thead><tbody id="returns"></tbody></table></div>
-<div><h3>Year by year</h3><div id="years"></div><small id="yearsnote"></small></div>
-<div><h3>How far below its highest point it was</h3><svg id="falls" class="chart" role="img" aria-label="How far the price was below its highest point, over the last 5 years"></svg><small id="fallread"></small></div>
-<div><h3>Risk and business numbers</h3><dl id="deepfacts"></dl></div></div>
-<p class="soft gap">These checks use simple fixed cutoffs, so treat them as a starting point. They can't see news, new products or lawsuits.</p></div></div></section>
+<section class="part" data-tab="overview"><div class="two"><div><h2>Overview</h2><p class="lead" id="does"></p><dl id="facts"></dl></div>
+<div><h2>Scorecard</h2><table><tbody id="score"></tbody></table></div></div></section>
 
-<section class="band line" id="planpart"><div class="in"><h2 id="plantitle"></h2><p class="lead" id="plansum"></p>
-<div id="planbody"><p id="planstatus"></p>
-<div class="money"><label for="budget">Pretend money to plan with</label><input id="budget" type="number" min="1" max="100000000" step="any" inputmode="decimal" value="1000"><span class="soft" id="split"></span></div>
-<table class="steps"><thead><tr><th>Date</th><th>What to do</th><th>In the stock if the trend is up</th><th>If the trend is down</th></tr></thead><tbody id="steps"></tbody></table>
-<small>The trend is up when the price is above its 200-day average. This site counts dividends in that average, so in a close call another chart may disagree. Run the stock again and go by this page. If a date falls on a day the market is closed, use the next open day.</small>
-<div class="two gap"><div><h3>The rules</h3><ol class="rules" id="rules"></ol></div>
-<div><h3>How this plan did in the past</h3><p class="soft" id="pasttext" style="margin-bottom:10px"></p><table id="pasttable"><thead><tr><th>One year of</th><th>The plan</th><th>Buy and hold</th></tr></thead><tbody id="past"></tbody></table><p class="short" id="pastsum" style="margin-top:12px"></p></div></div>
-<p class="soft gap">This is a practice plan for pretend money, not advice for you. Following it with real money could lose money, and in some places selling can mean paying tax. If you're under 18, an adult has to be involved in any real investing.</p></div></div></section>
+<section class="part" data-tab="price"><div class="title"><h2>Price</h2></div><p class="lead" id="trendwhy"></p>
+<div class="two"><div><h3>The last year</h3><svg id="year" class="chart" role="img" aria-label="Price over the last year"></svg></div>
+<div><h3>Gain or loss, with dividends</h3><table class="num"><thead><tr><th>Over the last</th><th id="own"></th><th id="other">S&amp;P 500 (SPY)</th></tr></thead><tbody id="returns"></tbody></table></div>
+<div><h3>Year by year</h3><div id="years"></div></div></div></section>
 
-<style>
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-size:14px;color:var(--soft);font-weight:400}
-th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-@media(max-width:600px){#log thead{display:none}#log tr{display:block;padding:8px 0;border-bottom:1px solid var(--rule)}#log td{display:grid;grid-template-columns:130px minmax(0,1fr);border:0;padding:2px 0}#log td::before{content:attr(data-l);color:var(--soft);font-size:14px}}
-</style>
-<section class="band line"><div class="in two"><div><h2>How good is it?</h2><p class="soft" id="tested" style="margin-bottom:10px"></p>
-<table><thead><tr><th></th><th>AI</th><th id="vs">Simple guess</th></tr></thead><tbody id="test"></tbody></table></div>
-<div><h2>Is the bumpiness forecast honest?</h2><p class="soft" style="margin-bottom:10px">From the same test. If it's honest, the two columns are close.</p>
-<table><thead><tr><th>Test days</th><th>AI said</th><th>Were wild</th></tr></thead><tbody id="honest"></tbody></table></div></div></section>
+<section class="part" data-tab="business"><div class="title"><h2>Business</h2></div><p class="lead" id="bizwhy"></p><dl class="wide" id="biz"></dl></section>
 
-<section class="band line"><div class="in"><h2>Track record</h2><p class="soft" id="tally" style="margin-bottom:12px"></p>
-<table id="log"><thead><tr><th>Day after</th><th>Wild chance</th><th>Direction forecast</th><th>What happened</th></tr></thead><tbody></tbody></table></div></section>
-</main>
+<section class="part" data-tab="risk"><div class="title"><h2>Risk</h2></div><p class="lead" id="riskwhy"></p>
+<div class="two"><div><h3>How far below its highest point it was</h3><svg id="falls" class="chart" role="img" aria-label="How far the price was below its highest point, over the last 5 years"></svg><small id="fallread"></small></div><dl id="risks"></dl></div></section>
 
-<style>footer{background:var(--field);color:#fff}footer a{color:#fff}footer h2{font-size:24px}ol{margin:0;padding-left:20px}</style>
-<footer class="band"><div class="in two"><div><h2>Study another stock</h2><ol><li>Open the <a id="run">run page on GitHub</a>.</li><li>Press Run workflow and type a ticker.</li><li>Wait a few minutes, then refresh this page.</li></ol></div>
-<div><h2>Please don't trade on this</h2><p>This is a learning project, not money advice. Nobody can reliably predict which way a stock will go.</p></div></div></footer>
+<section class="part" data-tab="news"><h2>News</h2><p class="lead" id="newssum"></p><ul class="news" id="news"></ul><p class="soft gap">Headlines come from Yahoo Finance on the day of the run. The computer guesses the topic and tone from the words in the headline, so it can be wrong. Open the story before you believe the label.</p></section>
+
+<section class="part" data-tab="forecast"><h2>Next-day forecast</h2>
+<div class="two"><div><h3>Chance of a wild day: <span id="wild"></span></h3><p class="short" id="shortb"></p><svg id="moves" role="img" aria-label="Daily moves over the last 60 trading days"></svg><small id="read"></small></div>
+<div><h3 id="dir"></h3><p class="short" id="shortd"></p><div id="bars"></div><small id="dirnote"></small></div>
+<div><div class="head"><b>Why this chance of a wild day</b><span class="soft" id="strongb"></span></div><ul class="why" id="whyb"></ul></div>
+<div><div class="head"><b>Why this direction</b><span class="soft" id="strongd"></span></div><ul class="why" id="whyd"></ul></div></div>
+<details><summary>What do the reasons mean?</summary><p>For each clue, the AI asks "what if this were normal?" It swaps in the stock's normal number and checks how much its answer changes. Bars to the right raised the chance, bars to the left lowered it, and longer bars matter more.</p><div id="terms"></div>
+<p>The clues overlap, so their effects don't add up exactly. The AI only sees prices and trading, never news or company profits.</p></details></section>
+
+<section class="part" data-tab="record"><h2>The AI's record</h2><p class="lead" id="tested"></p>
+<div class="two"><div><h3>Was it better than something simple?</h3><table><thead><tr><th></th><th>AI</th><th>Simple way</th></tr></thead><tbody id="test"></tbody></table></div>
+<div><h3>Were its wild-day chances honest?</h3><table><thead><tr><th>Test days</th><th>AI said</th><th>Were wild</th></tr></thead><tbody id="honest"></tbody></table><small>If they're honest, the two columns are close.</small></div></div>
+<h3 class="gap">Every forecast so far</h3><p class="soft" id="tally" style="margin-bottom:12px"></p>
+<table id="log"><thead><tr><th>Day after</th><th>Wild chance</th><th>Direction forecast</th><th>What happened</th></tr></thead><tbody></tbody></table></section>
+</div></main>
+
+<main id="plan" class="band" hidden><div class="in"><h1>How I'd invest $20 million of pretend money</h1><p class="soft" id="planwhen" style="margin-top:10px"></p>
+<nav class="tabs" id="plantabs" aria-label="Plan sections"></nav>
+<section class="part" data-tab="mix"><h2>The mix</h2><p class="lead" id="mixsum"></p>
+<div class="money"><label for="budget">Pretend money</label><input id="budget" inputmode="numeric" autocomplete="off"></div><div id="mix"></div></section>
+<section class="part" data-tab="picks" id="picks"><h2>The 10 companies</h2><p class="lead" id="picksum"></p><div class="scroll"><table class="num"><thead><tr><th>Company</th><th>Score</th><th>Sales growth</th><th>Profit margin</th><th>Price tag</th><th>Last year</th><th>Yearly swing</th><th>Buy</th></tr></thead><tbody id="picklist"></tbody></table></div>
+<p class="soft gap">Price tag is what you pay for each $1 of profit expected in the coming year. Every number is from the day the plan was made. Tap a company for its full page and news.</p></section>
+<section class="part" data-tab="steps"><h2>What to do and when</h2><div class="two"><table><thead><tr><th>Date</th><th>What to do</th></tr></thead><tbody id="steps"></tbody></table>
+<div><h3>The rules</h3><ol class="rules"><li>On the 3-month checks, look at each part of the mix. If any part is more than a fifth above or below its goal, buy and sell to put the whole mix back in shape.</li><li>Don't sell because of one scary week. The bonds and cash are there so a fall hurts less.</li><li>Keep each company small. One bad surprise at one company then only hurts a little.</li><li>Don't use the next-day forecast for this. It's too weak to plan a year around.</li></ol></div></div></section>
+<section class="part" data-tab="results"><h2>What could happen</h2><p class="lead" id="testsum"></p><table class="num" id="testtable"><thead><tr><th>Results after one year</th><th>This plan</th><th>All in US stocks</th></tr></thead><tbody id="testrows"></tbody></table>
+<p class="soft gap">In the test, the 10 companies were swapped for the US stock fund. Using companies that already look like winners today would be cheating. The years overlap, and the future can be worse than anything here.</p></section>
+<section class="part" data-tab="view"><h2>The market news behind it</h2><p class="lead" id="viewdate"></p><ul class="news" id="view"></ul></section>
+</div></main>
+
+<style>footer{background:var(--field);color:#fff;margin-top:40px}footer a{color:#fff}footer h2{font-size:24px}ol{margin:0;padding-left:20px}</style>
+<footer class="band"><div class="in two"><div><h2>Study any stock</h2><ol><li>Open the <a id="run">run page on GitHub</a>.</li><li>Press Run workflow and type one ticker, or several with spaces, like AAPL TSLA NVDA. Type PLAN to update the $20 million plan.</li><li>Wait a few minutes, then refresh this page.</li></ol></div>
+<div><h2>Please don't trade on this</h2><p>This is a learning project with pretend money, not money advice. Nobody can reliably predict which way a stock will go. If you're under 18, an adult has to be involved in any real investing.</p></div></div></footer>
 
 <script>
 {
@@ -134,7 +126,7 @@ const svgNS = "http://www.w3.org/2000/svg";
 const draw = (svg, tag, attrs, text) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
 const day = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
 const sign = n => (n > 0 ? "+" : "") + n.toFixed(2) + "%";
-let stocks = [], now = null;
+let stocks = [], now = null, plan = null;
 
 // On GitHub Pages, work out the address of the run page from this page's address.
 const owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : null;
@@ -142,12 +134,15 @@ const repo = location.pathname.split("/")[1];
 if (owner && repo) $("run").href = `https://github.com/${owner}/${repo}/actions/workflows/run.yml`;
 
 const load = async name => {
-  if (window.SAMPLE) return window.SAMPLE[name];
   const r = await fetch("data/" + encodeURIComponent(name), { cache: "no-store" });
   if (!r.ok) throw new Error(name);
   return r.json();
 };
-const say = text => { $("note").hidden = !text; $("note").firstElementChild.textContent = text || ""; };
+const say = (text, withLink) => {
+  const [span, a] = $("note").firstElementChild.children;
+  $("note").hidden = !text; span.textContent = text || ""; a.hidden = !(withLink && $("run").href);
+  if (!a.hidden) { a.href = $("run").href; a.textContent = "Open the run page"; }
+};
 
 // ---- Turn each clue into plain English ----
 const pct = n => Math.abs(n).toFixed(Math.abs(n) < 10 ? 1 : 0) + "%";
@@ -186,19 +181,23 @@ function reasons(end, list, chance, what, scale) {
 }
 function explain(f) {
   const gap = f.wild_chance - f.wild_usual, main = f.why_bumpy.find(r => r.points * gap > 0);
-  $("shortb").textContent = Math.abs(gap) < 3 ? "In short: a wild day is about as likely as usual."
-    : `In short: a wild day is ${gap > 0 ? "more" : "less"} likely than usual${main ? `, mostly because ${CLUES[main.clue].because}` : ""}.`;
+  $("shortb").textContent = Math.abs(gap) < 3 ? "A wild day is about as likely as usual."
+    : `A wild day is ${gap > 0 ? "more" : "less"} likely than usual${main ? `, mostly because ${CLUES[main.clue].because}` : ""}.`;
   const [first, second] = Object.entries(f.chances).sort((a, b) => b[1] - a[1]), tie = first[1] - second[1] < 3;
   $("dir").textContent = tie ? `Direction: nearly a tie between ${first[0]} and ${second[0]}` : `Most likely direction: ${f.direction}`;
-  $("shortd").textContent = tie ? `In short: the AI isn't sure. ${first[0][0].toUpperCase() + first[0].slice(1)} is only just ahead of ${second[0]}.`
-    : `In short: ${f.direction} is the AI's best guess, but there's still about a ${Math.round(100 - first[1])}% chance of something else.`;
+  $("shortd").textContent = tie ? "The AI isn't sure here, so don't read much into it."
+    : `That's only its best guess. There's about a ${Math.round(100 - first[1])}% chance of something else.`;
   const scale = Math.max(5, ...[...f.why_bumpy, ...f.why_direction].map(r => Math.abs(r.points)));
   reasons("b", f.why_bumpy, f.wild_chance, "a wild day", scale);
   reasons("d", f.why_direction, f.chances[f.direction], f.direction === "flat" ? "a flat day" : "a " + f.direction, scale);
   $("terms").replaceChildren(...[...new Set([...f.why_bumpy, ...f.why_direction].map(r => r.clue))].map(c => make("p", CLUES[c].term)));
 }
 
-const rows = (body, list) => body.replaceChildren(...list.map(cells => { const tr = make("tr"); cells.forEach(c => tr.append(make("td", c))); return tr; }));
+const rows = (body, list) => body.replaceChildren(...list.map(cells => { const tr = make("tr"); cells.forEach(c => { const td = make("td"); td.append(c); tr.append(td); }); return tr; }));
+const signed = n => (n > 0 ? "+" : "") + n.toFixed(Math.abs(n) < 100 ? 1 : 0) + "%";
+const LOOKS = { good: "Good", ok: "Mixed", bad: "Weak" };
+const tag = (text, look) => make("span", text, "tag " + look);
+const cards = (box, list) => box.replaceChildren(...list.filter(Boolean).map(([t, v, c]) => { const d = make("div"), dd = make("dd", v); if (c) dd.append(make("small", c)); d.append(make("dt", t), dd); return d; }));
 
 function drawMoves() {
   const svg = $("moves"), w = svg.clientWidth, h = svg.clientHeight; if (!w || !now) return;
@@ -229,65 +228,6 @@ function drawYear() {
   draw(svg, "text", { x: left, y: h - 6 }, day(now.year[0][0]));
   draw(svg, "text", { x: w - 2, y: h - 6, "text-anchor": "end" }, day(now.year.at(-1)[0]));
 }
-
-// ---- In-depth analysis ----
-const signed = n => (n > 0 ? "+" : "") + n.toFixed(Math.abs(n) < 100 ? 1 : 0) + "%";
-const LOOKS = { good: "Good", ok: "Mixed", bad: "Weak" };
-
-function findings(a, k) {
-  const list = [], add = (area, look, why) => list.push({ area, look, why });
-  const up = a.above200 > 0, rising = a.average200_rising;
-  add("Long-term trend", up && rising ? "good" : !up && !rising ? "bad" : "ok",
-    `The price is ${side(a.above200)} its 200-day average, and that average has been ${rising ? "rising" : "falling"}.${a.above200 > 20 ? " That's unusually far above, so a pullback wouldn't be strange." : ""}`);
-  const y = a.returns.find(r => r.period === "1 year");
-  if (y && y.market != null) {
-    const gap = y.stock - y.market;
-    add("Against the S&P 500", gap > 3 ? "good" : gap < -3 ? "bad" : "ok", `Over a year it returned ${signed(y.stock)}, and the S&P 500 returned ${signed(y.market)}.`);
-  }
-  if (a.sales_growth != null) {
-    const g = a.sales_growth, p = a.profit_growth;
-    add("Growth", g >= 8 && (p == null || p >= 0) ? "good" : g < 0 ? "bad" : "ok",
-      `Compared with a year earlier, sales ${g < 0 ? "fell" : "grew"} ${pct(g)}${p == null ? "" : ` and profit ${p < 0 ? "fell" : "grew"} ${pct(p)}`} in the latest report.`);
-  }
-  if (a.margin != null) add("Profit", a.margin >= 15 ? "good" : a.margin < 5 ? "bad" : "ok",
-    a.margin < 0 ? `It loses money: about $${pct(a.margin).slice(0, -1)} for every $100 of sales.` : `It keeps about $${pct(a.margin).slice(0, -1)} of every $100 of sales as profit.`);
-  const pe = a.next_pe > 0 ? a.next_pe : a.pe;
-  if (pe > 0) add("Price tag", pe < 18 ? "good" : pe > 30 ? "bad" : "ok",
-    `You pay about $${pe.toFixed(0)} for each $1 of ${pe === a.next_pe ? "profit expected in the coming year" : "profit from the last year"}. ${pe > 30 ? "That's expensive, so people already expect good news." : pe < 18 ? "That's fairly cheap, but sometimes there's a reason." : "That's a middle-of-the-road price."}`);
-  add("Risk", a.swing < 20 ? "good" : a.swing > 35 ? "bad" : "ok",
-    `It usually swings about ${pct(a.swing)} in a year${a.market_swing ? `, and the S&P 500 swings about ${pct(a.market_swing)}` : ""}. Its worst fall in 5 years was ${pct(a.worst_fall)}.`);
-  return list;
-}
-
-function showAnalysis(data) {
-  const a = data.analysis, k = data.facts;
-  $("deeptitle").textContent = `In-depth analysis of ${data.ticker}`; $("deepbody").hidden = !a;
-  if (!a) return $("deepsum").textContent = "This stock was last run before this section existed. Run it again to fill this in.";
-  const list = findings(a, k), names = look => list.filter(x => x.look === look).map(x => x.area.replace(/^(?!S&P)./, c => c.toLowerCase()));
-  const join = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " and " + l.at(-1);
-  const good = names("good"), bad = names("bad");
-  const points = (l, kind) => `the ${kind} point${l.length > 1 ? "s are" : " is"} ${join(l)}`;
-  $("deepsum").textContent = `In short: ${good.length ? points(good, "strong") : "nothing stands out as strong"}, and ${bad.length ? points(bad, "weak") : "nothing looks clearly weak"}. Based on prices through ${day(a.through)}.`;
-  $("checks").replaceChildren(...list.map(x => { const tr = make("tr"), td = make("td"); td.append(make("span", LOOKS[x.look], "tag " + x.look)); tr.append(make("td", x.area), td, make("td", x.why)); return tr; }));
-  const compare = a.returns.some(r => r.market != null);
-  $("own").textContent = data.ticker; $("other").hidden = !compare;
-  rows($("returns"), a.returns.map(r => [r.period, signed(r.stock), ...(compare ? [r.market == null ? "Unknown" : signed(r.market)] : [])]));
-  const most = Math.max(...a.years.map(y => Math.abs(y[1])), 1);
-  $("years").replaceChildren(...a.years.map(([y, c]) => {
-    const row = make("div", null, "yr"), push = make("span", null, "push"), bar = make("i", null, c >= 0 ? "up" : "down");
-    bar.style.width = Math.abs(c) / most * 50 + "%"; push.append(bar); row.append(make("span", y), push, make("span", signed(c))); return row;
-  }));
-  $("yearsnote").textContent = `${a.through.slice(0, 4)} is counted through ${day(a.through)}.`;
-  $("fallread").textContent = `0% means a new high. ${a.below_peak > -0.05 ? "It's at its 5-year high now." : `Now it's ${pct(a.below_peak)} below its 5-year high.`}`;
-  const facts = [["Swing in a year", pct(a.swing), "bigger means riskier"],
-    a.beta != null && ["Moves with the market", a.beta.toFixed(2) + " times", "when the S&P 500 moves 1%, it tends to move this many %"],
-    ["Worst fall in 5 years", signed(a.worst_fall), "lowest on " + day(a.worst_fall_day)], ["Worst day in 5 years", signed(a.worst_day), day(a.worst_day_date)],
-    a.dividend > 0 && ["Dividends", a.dividend.toFixed(1) + "% a year", "cash paid to owners over the last year"],
-    a.debt != null && ["Debt", "$" + a.debt.toFixed(0), "for every $100 the owners have in the business"],
-    a.target != null && a.analysts > 0 && ["Analysts' average target", a.target.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + k.currency, `${signed((a.target / k.price - 1) * 100)} from the last price, from ${a.analysts} analysts, who are often wrong`]].filter(Boolean);
-  $("deepfacts").replaceChildren(...facts.map(([t, v, c]) => { const d = make("div"), dd = make("dd", v); dd.append(make("small", c)); d.append(make("dt", t), dd); return d; }));
-  drawFalls();
-}
 function drawFalls() {
   const svg = $("falls"), w = svg.clientWidth, h = svg.clientHeight, a = now && now.analysis; if (!w || !a) return;
   svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
@@ -302,112 +242,199 @@ function drawFalls() {
   draw(svg, "text", { x: left, y: h - 6 }, day(p[0][0])); draw(svg, "text", { x: w - 2, y: h - 6, "text-anchor": "end" }, day(p.at(-1)[0]));
 }
 
-// ---- One-year plan ----
-const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const later = (s, months) => { const [y, m, d] = s.split("-").map(Number), last = new Date(y, m + months, 0).getDate(); return iso(new Date(y, m - 1 + months, Math.min(d, last))); };
-const nextWeekday = s => { const [y, m, d] = s.split("-").map(Number), t = new Date(y, m - 1, d + 1); while (t.getDay() % 6 === 0) t.setDate(t.getDate() + 1); return iso(t); };
 
-function showPlan(data) {
-  const p = data.plan, t = data.ticker, k = data.facts;
-  $("plantitle").textContent = `A one-year, medium-risk plan for ${t}`; $("planbody").hidden = !p;
-  if (!p) return $("plansum").textContent = "This stock was last run before this section existed. Run it again to fill this in.";
-  const start = p.progress ? p.progress.started : nextWeekday(p.made), end = later(start, 12), g = p.progress;
-  $("plansum").textContent = `Put up to ${p.share}% of the money in ${t}, bought in 3 steps, and keep the other ${100 - p.share}% in cash. The more a stock swings, the smaller its share. ${t} swung about ${pct(p.swing)} a year when the plan was made, and this share aims to keep the whole plan's swings near ${p.aim}%${p.share === p.limit ? `, but never puts more than ${p.limit}% in one ${p.limit > 60 ? "fund" : "company"}` : ""}.`;
-  const done = g && g.ended >= end;
-  $("planstatus").textContent = !g ? `The plan starts on ${day(start)}. Right now the trend is ${p.rising ? "up" : "down"}${Math.abs(data.analysis.above200) < 1 ? ", but only just" : ""}. The last price was ${p.price.toFixed(2)}.`
-    : `${done ? "This plan is finished" : `So far, through ${day(g.ended)}`}: the plan is ${signed(g.change)}, and buying and holding is ${signed(g.hold)}. ${done ? "The next run will make a new plan." : g.stopped ? "The safety stop sold everything, so it's waiting in cash for a rising trend." : `Right now the plan has ${g.share.toFixed(0)}% in ${t}.`}`;
-  const draw = () => {
-    const all = Math.max(0, Number($("budget").value) || 0), cash = n => n.toLocaleString("en-US", { style: "currency", currency: k.currency.length === 3 ? k.currency.toUpperCase() : "USD", maximumFractionDigits: all < 100 ? 2 : 0 });
-    const full = all * p.share / 100;
-    $("split").textContent = `At most ${cash(full)} in ${t} (about ${(full / p.price).toFixed(2)} shares), the rest in cash`;
-    const job = m => m === 0 ? "Buy the first third" : m === 1 ? "Buy the second third" : m === 2 ? "Buy the last third" : m % 3 === 0 ? "Big check: run this stock again, reread the analysis, then adjust" : "Monthly check: adjust to the amount shown";
-    const list = Array.from({ length: 12 }, (_, m) => { const part = full * Math.min(m + 1, 3) / 3; return [day(later(start, m)), job(m), cash(part), cash(part / 2)]; });
-    list.push([day(end), "Finish: compare the plan with buy and hold, then decide whether to make a new one", "", ""]);
-    rows($("steps"), list);
-    for (const tr of $("steps").rows) { tr.cells[2].dataset.l = "If the trend is up"; tr.cells[3].dataset.l = "If it's down"; if (!tr.cells[2].textContent) tr.cells[3].remove(), tr.cells[2].remove(), tr.cells[1].colSpan = 3; }
-  };
-  $("budget").oninput = draw; draw();
-  $("rules").replaceChildren(...[
-    "On each date, check whether the last closing price is above its 200-day average. Then buy or sell until you have the amount shown.",
-    "The amounts are for your starting money. If the total grows or shrinks, change them by the same percentage.",
-    "Skip any trade smaller than 2% of the total money.",
-    `Safety stop: if the total falls ${p.stop}% below its highest point, sell all of the stock. Only buy again on a monthly date when the trend is up. A sudden crash can still lose more than ${p.stop}%.`,
-    "Don't change the rules halfway because of one scary or exciting day.",
-    "The next-day AI forecast isn't used here. It's too weak to plan a year around."].map(x => make("li", x)));
-  const c = p.test; $("pasttable").hidden = !c;
-  $("pastsum").textContent = "";
-  if (!c) return $("pasttext").textContent = "There isn't enough price history to test this plan.";
-  $("pasttext").textContent = `Tested by starting the plan in ${c.starts} different months, using prices from ${day(c.from)} to ${day(c.to)}. The years overlap, so this is less proof than it sounds. Cash earned nothing.`;
-  rows($("past"), [["A bad year (1 in 10 were worse)", "bad"], ["A middle year", "middle"], ["A good year (1 in 10 were better)", "good"], ["The worst year", "worst"], ["Typical deepest fall", "fall"]].map(([n, key]) => [n, signed(c.plan[key]), signed(c.hold[key])])
-    .concat([["How often it lost money", c.plan.lost + "%", c.hold.lost + "%"]]));
-  const less = c.hold.middle - c.plan.middle, calmer = c.plan.fall > c.hold.fall;
-  $("pastsum").textContent = `In short: in a middle year the plan made ${less > 0 ? "less" : "more"} than buy and hold${calmer ? `, ${less > 0 ? "but" : "and"} its falls were smaller` : ""}. The safety stop sold in ${c.stopped}% of the tests. The future can be worse than anything here.`;
+// ---- One stock ----
+const TABS = [["overview", "Overview"], ["price", "Price"], ["business", "Business"], ["risk", "Risk"], ["news", "News"], ["forecast", "Next-day forecast"], ["record", "AI's record"]];
+const AREAS = { trend: ["Long-term trend", "price"], market: ["Against the S&P 500", "price"], growth: ["Growth", "business"], profit: ["Profit", "business"], price: ["Price tag", "business"], risk: ["Risk", "risk"] };
+
+function showOverview(data) {
+  const k = data.facts, big = n => n >= 1e12 ? (n / 1e12).toFixed(2) + " trillion" : n >= 1e9 ? (n / 1e9).toFixed(1) + " billion" : (n / 1e6).toFixed(0) + " million";
+  $("does").textContent = k.does || (k.kind === "ETF" ? "This is a fund: one purchase buys a small piece of everything it holds." : "Yahoo didn't send a description this time.");
+  cards($("facts"), [["Last price", k.price.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + k.currency], k.market_cap && ["Company value", big(k.market_cap), "price of all its shares added up"],
+    k.sector && ["Sector", k.sector], k.industry && ["Industry", k.industry], data.analysis.next_report && ["Next earnings report", day(data.analysis.next_report), "the price often jumps around this day"]]);
+  rows($("score"), Object.entries(data.analysis.looks).map(([area, look]) => { const a = make("a", "See why"); a.href = `#${data.ticker}/${AREAS[area][1]}`; a.setAttribute("aria-label", "See why: " + AREAS[area][0]); return [AREAS[area][0], tag(LOOKS[look], look), a]; }));
 }
 
-function show(data) {
-  now = data;
-  const f = data.forecasts.at(-1), k = data.facts, s = data.scores;
-  const mood = f.wild_chance > 50 ? "is likely to have a wild day" : f.wild_chance > f.wild_usual ? "looks bumpier than usual" : "looks calm";
-  $("title").textContent = `${k.name} ${mood}`;
-  $("when").textContent = `Forecast for the next trading day after ${day(f.prices_through)}`;
-  $("wild").textContent = Math.round(f.wild_chance) + "%"; $("usual").textContent = Math.round(f.wild_usual) + "%";
-  $("cut").textContent = `Over ${f.big}%`;
-  $("read").textContent = "Each bar is one day's move. Bars that cross a dashed line were wild days. Point at or tap a bar to see its date.";
+function heading(tab, areas, looks) {
+  const box = document.querySelector(`#stock [data-tab=${tab}] .title`);
+  box.replaceChildren(box.firstElementChild, ...areas.filter(a => looks[a]).map(a => tag(`${AREAS[a][0]}: ${LOOKS[looks[a]]}`, looks[a])));
+}
 
+function showPrice(data) {
+  const a = data.analysis;
+  heading("price", ["trend", "market"], a.looks);
+  $("trendwhy").textContent = `The price is ${side(a.above200)} its average for the last 200 trading days, and that average has been ${a.average200_rising ? "rising" : "falling"}.${a.above200 > 20 ? " That's unusually far above, so a pullback wouldn't be strange." : ""}`;
+  const compare = a.returns.some(r => r.market != null);
+  $("own").textContent = data.ticker; $("other").hidden = !compare;
+  rows($("returns"), a.returns.map(r => [r.period, signed(r.stock), ...(compare ? [r.market == null ? "Unknown" : signed(r.market)] : [])]));
+  const most = Math.max(...a.years.map(y => Math.abs(y[1])), 1);
+  $("years").replaceChildren(...a.years.map(([y, c]) => {
+    const row = make("div", null, "yr"), push = make("span", null, "push"), bar = make("i", null, c >= 0 ? "up" : "down");
+    bar.style.width = Math.abs(c) / most * 50 + "%"; push.append(bar); row.append(make("span", y), push, make("span", signed(c))); return row;
+  }));
+}
+
+function showBusiness(data) {
+  const a = data.analysis, k = data.facts, L = a.looks, dollars = n => "$" + Math.abs(n).toFixed(Math.abs(n) < 10 ? 1 : 0);
+  heading("business", ["growth", "profit", "price"], L);
+  const list = [a.sales_growth != null && ["Sales growth", signed(a.sales_growth), "latest report compared with a year earlier"],
+    a.profit_growth != null && ["Profit growth", signed(a.profit_growth), "same comparison"],
+    a.margin != null && [a.margin < 0 ? "Loss" : "Profit kept", dollars(a.margin), a.margin < 0 ? "lost for every $100 of sales" : "from every $100 of sales"],
+    a.pe > 0 && ["Price for $1 of last year's profit", dollars(a.pe), "also called the P/E ratio"],
+    a.next_pe > 0 && ["Price for $1 of next year's profit", dollars(a.next_pe), "uses profit that analysts expect"],
+    a.debt != null && ["Debt", dollars(a.debt), "for every $100 the owners have in the business"],
+    a.dividend > 0 && ["Dividends", a.dividend.toFixed(1) + "% a year", "cash paid to owners"],
+    a.target != null && a.analysts > 0 && ["Analysts' average target", a.target.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + k.currency, `${signed((a.target / k.price - 1) * 100)} from the last price, from ${a.analysts} analysts, who are often wrong`]].filter(Boolean);
+  $("bizwhy").textContent = !list.length ? "There are no company numbers for this one. That's normal for some funds, like gold."
+    : L.price === "bad" ? "It's expensive for the profit it makes, so people already expect good news." : L.price === "good" ? "It's fairly cheap for the profit it makes. Sometimes there's a reason." : L.growth || L.profit ? "How fast it grows, how much it keeps, and what you pay for it." : "A fund has no sales of its own, so there's less to check here.";
+  cards($("biz"), list);
+}
+
+function showRisk(data) {
+  const a = data.analysis;
+  heading("risk", ["risk"], a.looks);
+  $("riskwhy").textContent = a.market_swing ? `It swings ${(a.swing / a.market_swing).toFixed(1)} times as much as the S&P 500.` : "This fund is the S&P 500, so it's what the other stocks are compared with.";
+  $("fallread").textContent = `0% means a new high. ${a.below_peak > -0.05 ? "It's at its 5-year high now." : `Now it's ${pct(a.below_peak)} below its 5-year high.`}`;
+  cards($("risks"), [["Swing in a year", pct(a.swing), "bigger means riskier"],
+    a.beta != null && ["Moves with the market", a.beta.toFixed(2) + "%", "typical move when the S&P 500 moves 1%"],
+    ["Worst fall in 5 years", signed(a.worst_fall), "lowest on " + day(a.worst_fall_day)], ["Worst day in 5 years", signed(a.worst_day), day(a.worst_day_date)]]);
+  drawFalls();
+}
+
+function headline(title, link, source, extra) {
+  const li = make("li"), a = make("a", title); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer";
+  li.append(a, extra || "", make("small", source)); return li;
+}
+function showNews(data) {
+  const list = data.news || [], n = t => list.filter(x => x.tone === t).length, count = {};
+  list.forEach(x => count[x.topic] = (count[x.topic] || 0) + 1);
+  const top = Object.entries(count).filter(([t]) => t !== "General").sort((a, b) => b[1] - a[1])[0];
+  $("newssum").textContent = list.length ? `Of ${list.length} recent headlines, ${n("good")} sound good, ${n("bad")} sound bad and the other ${n("neutral")} neutral.${top && top[1] > 1 ? ` The most common topic is ${top[0].toLowerCase()}.` : ""}` : "Yahoo didn't send any headlines this time.";
+  $("news").replaceChildren(...list.map(x => headline(x.title, x.link, [x.source, x.date && day(x.date), x.topic].filter(Boolean).join(", "), tag({ good: "Sounds good", bad: "Sounds bad", neutral: "Neutral" }[x.tone], x.tone))));
+}
+
+function showForecast(data) {
+  const f = data.forecasts.at(-1);
+  $("wild").textContent = `${Math.round(f.wild_chance)}% (usually ${Math.round(f.wild_usual)}%)`;
+  $("read").textContent = "Each bar is one day's move. Bars that cross a dashed line were wild days. Point at or tap a bar to see its date.";
   const most = Math.max(...Object.values(f.chances));
   $("bars").replaceChildren(...Object.entries(f.chances).map(([g, c]) => {
     const row = make("div", null, "bar" + (g === f.direction ? " top" : "")), track = make("span"), bar = make("i");
     bar.style.width = c / most * 100 + "%"; track.append(bar); row.append(make("span", g), track, make("span", Math.round(c) + "%")); return row;
   }));
-  $("dirnote").textContent = `Flat means within ${f.flat}% either way. Big means more than ${f.big}%.`;
+  $("dirnote").textContent = `Flat means within ${f.flat}% either way. Big means more than ${f.big}%, which also makes it a wild day.`;
   explain(f);
+}
 
-  $("about").textContent = `About ${data.ticker}`;
-  const money = n => n.toLocaleString("en-US", { maximumFractionDigits: 2 }) + (k.currency ? " " + k.currency : "");
-  const short = n => n >= 1e12 ? (n / 1e12).toFixed(2) + " trillion" : n >= 1e9 ? (n / 1e9).toFixed(1) + " billion" : (n / 1e6).toFixed(0) + " million";
-  const facts = [["Last price", money(k.price)], ["Change over the last year", (k.year_change > 0 ? "+" : "") + k.year_change + "%"],
-    ["Highest close in a year", money(k.year_high)], ["Lowest close in a year", money(k.year_low)],
-    ["Typical daily move", k.typical_move + "%", "up or down"],
-    k.market_cap && ["Company value", short(k.market_cap), "price of all its shares added up"],
-    k.pe && ["P/E ratio", k.pe.toFixed(1), "price compared with a year of profit"],
-    k.sector && ["Sector", k.sector], k.industry && ["Industry", k.industry]].filter(Boolean);
-  $("facts").replaceChildren(...facts.map(([a, b, c]) => { const d = make("div"), dd = make("dd", b); if (c) dd.append(make("small", c)); d.append(make("dt", a), dd); return d; }));
-
-  $("tested").textContent = `Tested on ${s.days} days it had never seen, ${day(s.from)} to ${day(s.to)}. The simple guess always picks the most common group.`;
-  $("vs").textContent = "Simple way";
-  rows($("test"), [["Right direction, out of 5 groups", s.direction_ai + "%", s.direction_simple + "% (simple guess)"],
+function showRecord(data) {
+  const s = data.scores;
+  $("tested").textContent = `Tested on ${s.days} days it had never seen, ${day(s.from)} to ${day(s.to)}.`;
+  rows($("test"), [["Right direction, out of 5 groups", s.direction_ai + "%", s.direction_simple + "% (always the most common group)"],
     ["What a pretend $1,000 became", "$" + s.ai_money.toLocaleString("en-US"), "$" + s.hold_money.toLocaleString("en-US") + " (buy and hold)"]]);
   rows($("honest"), [["Calmest quarter", s.calmest_said + "%", s.calmest_happened + "%"], ["Riskiest quarter", s.riskiest_said + "%", s.riskiest_happened + "%"]]);
-
   const done = data.forecasts.filter(x => x.happened);
   $("tally").textContent = done.length
-    ? `Finished forecasts: ${done.length}. Right direction: AI ${done.filter(x => x.happened.group === x.direction).length}, simple guess ${done.filter(x => x.happened.group === x.simple_guess).length}. Wild days: the AI expected about ${(done.reduce((t, x) => t + x.wild_chance, 0) / 100).toFixed(1)}, and ${done.filter(x => x.happened.wild).length} happened.`
+    ? `${done.length} finished. Right direction: AI ${done.filter(x => x.happened.group === x.direction).length}, simple guess ${done.filter(x => x.happened.group === x.simple_guess).length}. Wild days: the AI expected about ${(done.reduce((t, x) => t + x.wild_chance, 0) / 100).toFixed(1)}, and ${done.filter(x => x.happened.wild).length} happened.`
     : "No forecast has finished yet. Results are filled in the next time this stock is run.";
   const names = ["Day after", "Wild chance", "Direction", "Happened"];
   rows($("log").tBodies[0], data.forecasts.slice().reverse().map(x => [day(x.prices_through), Math.round(x.wild_chance) + "%",
     `${x.direction} (${Math.round(x.chances[x.direction])}%)`,
     x.happened ? `${sign(x.happened.move)}, ${x.happened.group}${x.happened.wild ? ", wild" : ""}: ${x.happened.group === x.direction ? "right" : "wrong"}` : "Waiting"]));
   for (const tr of $("log").tBodies[0].rows) [...tr.cells].forEach((c, i) => c.dataset.l = names[i]);
-  $("main").hidden = false; showAnalysis(data); showPlan(data); drawMoves(); drawYear();
 }
 
-const intro = window.SAMPLE ? "Preview made with old prices (up to the end of 2018), so this is not a current forecast." : "";
-async function choose(ticker) {
-  const s = stocks.find(x => x.ticker === ticker);
-  if (!s) return say(`${ticker} hasn't been studied yet. Use the steps at the bottom of the page to run it.`);
-  try { show(await load(s.file)); say(intro); $("pick").value = ticker; }
-  catch { say("That forecast didn't load. Refresh the page to try again."); }
+function show(data) {
+  now = data;
+  $("title").textContent = data.facts.name === data.ticker ? data.ticker : `${data.facts.name} (${data.ticker})`;
+  $("when").textContent = `Prices through ${day(data.analysis.through)}`;
+  for (const f of [showOverview, showPrice, showBusiness, showRisk, showNews, showForecast, showRecord]) f(data);
 }
-$("pick").addEventListener("change", e => choose(e.target.value));
-$("find").addEventListener("submit", e => { e.preventDefault(); const t = $("type").value.trim().toUpperCase(); if (t) choose(t); });
-const sizes = new ResizeObserver(() => { drawMoves(); drawYear(); drawFalls(); }); sizes.observe($("moves")); sizes.observe($("year")); sizes.observe($("falls"));
+
+// ---- The $20 million plan ----
+const PLANTABS = [["mix", "The mix"], ["picks", "The 10 companies"], ["steps", "What to do and when"], ["results", "What could happen"], ["view", "Market news"]];
+const usd = n => (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
+const later = (s, months) => { const [y, m, d] = s.split("-").map(Number), last = new Date(y, m + months, 0).getDate(), t = new Date(y, m - 1 + months, Math.min(d, last)); return iso(t); };
+const iso = t => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+const nextWeekday = s => { const [y, m, d] = s.split("-").map(Number), t = new Date(y, m - 1, d + 1); while (t.getDay() % 6 === 0) t.setDate(t.getDate() + 1); return iso(t); };
+
+function showPlan(p, view) {
+  const g = p.progress, start = g ? g.started : nextWeekday(p.made), end = later(start, 12), t = p.test;
+  const part = key => p.parts.find(x => x.key === key), stocks = part("us").share + part("world").share + part("picks").share;
+  $("planwhen").textContent = `One year, medium risk. Made with prices through ${day(p.made)}.` + (g ? ` So far, through ${day(g.ended)}: the plan is ${signed(g.change)}, and all US stocks is ${signed(g.stocks)}.` : ` It starts on ${day(start)}.`);
+  $("mixsum").textContent = `${stocks}% in stocks for growth, and ${100 - stocks}% in safer or different things. Over the last year this mix would have swung about ${pct(p.swing)}.`;
+  const draw = () => {
+    const all = Math.min(1e12, Number($("budget").value.replace(/[^0-9.]/g, "")) || 0);
+    $("mix").replaceChildren(...p.parts.map(x => {
+      const row = make("div", null, "mix"), track = make("span", null, "track"), bar = make("i"); bar.style.width = x.share / 30 * 100 + "%"; track.append(bar);
+      const what = make("p", x.why + " ", "soft");
+      if (x.holdings.length === 1) {
+        const h = x.holdings[0], known = stocks_has(h.ticker), a = known ? make("a", h.ticker) : make("span", h.ticker); if (known) a.href = "#" + h.ticker;
+        what.append("Buy ", a, `, ${h.name}: about ${Math.floor(all * h.share / 100 / h.price).toLocaleString("en-US")} shares.`);
+      } else { const a = make("a", "See the companies"); a.href = "#plan/picks"; what.append(a, "."); }
+      row.append(make("b", x.name), make("b", `${x.share}%, ${usd(all * x.share / 100)}`), track, what); return row;
+    }));
+    rows($("picklist"), part("picks").holdings.map(h => {
+      const name = make("div"), a = stocks_has(h.ticker) ? make("a", h.name) : make("span", h.name); if (a.tagName === "A") a.href = "#" + h.ticker;
+      name.append(a, make("small", h.sector));
+      const n = (v, f) => v == null ? "Unknown" : f(v), buy = make("div", usd(all * h.share / 100)); buy.append(make("small", Math.floor(all * h.share / 100 / h.price).toLocaleString("en-US") + " shares"));
+      return [name, String(h.score), n(h.growth, signed), n(h.margin, pct), n(h.next_pe, v => "$" + v.toFixed(0)), n(h.year, signed), n(h.swing, pct), buy];
+    }));
+    const third = usd(all / 3);
+    rows($("steps"), [[day(start), `Buy a third of every part (${third} in total). Keep the rest in the cash fund.`], [day(later(start, 1)), "Buy the second third."], [day(later(start, 2)), "Buy the last third. The mix is now complete."],
+      ...[3, 6, 9].map(m => [day(later(start, m)), `${m}-month check. Run PLAN again, read the news, and reshape the mix if needed.`]), [day(end), "Finish. Compare it with all US stocks and make a new plan."]]);
+    rows($("testrows"), [["The worst year", "worst"], ["A bad year (1 in 10 were worse)", "bad"], ["A middle year", "middle"], ["A good year (1 in 10 were better)", "good"], ["Deepest fall along the way", "fall"]]
+      .map(([n, k]) => [n, ...[t.plan[k], t.stocks[k]].map(v => { const d = make("div", signed(v)); d.append(make("small", usd(all * v / 100))); return d; })])
+      .concat([["How often it lost money", t.plan.lost + "%", t.stocks.lost + "%"]]));
+  };
+  $("budget").value = p.money.toLocaleString("en-US"); $("budget").oninput = draw;
+  $("budget").onblur = () => { const n = Number($("budget").value.replace(/[^0-9.]/g, "")); if (n) $("budget").value = n.toLocaleString("en-US"); };
+  draw();
+  $("picksum").textContent = `I compared ${p.compared} big companies that make money, from a shortlist covering all 11 parts of the economy. Each got a score from 0 to 100, averaged from its place in five lists: growth, profit, price tag, last year's return and calmness. These are the top 10, with at most 2 from one sector.`;
+  $("testsum").textContent = `I tested the mix by starting it in ${t.starts} different months, using prices from ${day(t.from)} to ${day(t.to)}. That includes the 2008 crash.`;
+  const fits = view && Math.abs(new Date(view.date) - new Date(p.made)) < 8 * 864e5;
+  $("viewdate").textContent = fits ? `What was going on when I made this plan (${day(view.date)}), and how it changed the mix.` : "There are no notes for this plan.";
+  $("view").replaceChildren(...(fits ? view.points.map(x => { const li = make("li", null), a = make("a", x.source); a.href = x.link; a.target = "_blank"; a.rel = "noopener noreferrer"; const p = make("span", x.text); p.style.gridColumn = "1/-1"; const s = make("small", "Source: "); s.append(a); li.append(p, s); return li; }) : []));
+}
+const stocks_has = t => stocks.some(s => s.ticker === t);
+
+// ---- Which page to show. The address says it: #AAPL/news or #plan/picks ----
+function openTab(main, nav, list, base, tab) {
+  if (!list.some(([id]) => id === tab)) tab = list[0][0];
+  $(nav).replaceChildren(...list.map(([id, name]) => { const a = make("a", name); a.href = `#${base}/${id}`; if (id === tab) a.setAttribute("aria-current", "page"); return a; }));
+  for (const s of $(main).querySelectorAll("[data-tab]")) s.hidden = s.dataset.tab !== tab;
+  $(nav).querySelector("[aria-current]").scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+function page(which) {
+  $("stock").hidden = which !== "stock"; $("plan").hidden = which !== "plan";
+  for (const [id, name] of [["navstock", "stock"], ["navplan", "plan"]]) which === name ? $(id).setAttribute("aria-current", "page") : $(id).removeAttribute("aria-current");
+}
+async function route() {
+  const [first, tab] = decodeURIComponent(location.hash.slice(1)).split("/");
+  say("");
+  if (first === "plan") {
+    try { if (!plan) { plan = await load("portfolio.json"); showPlan(plan, await load("market-view.json").catch(() => null)); } }
+    catch { page(null); return say("The plan hasn't been made yet. Type PLAN on the run page to make it.", true); }
+    page("plan"); return openTab("plan", "plantabs", PLANTABS, "plan", tab);
+  }
+  const ticker = first ? first.toUpperCase() : stocks[0]?.ticker;
+  if (!ticker) return say("No forecasts yet. Follow the steps below to run your first one.");
+  const s = stocks.find(x => x.ticker === ticker);
+  if (!s) { page(null); return say(`${ticker} hasn't been studied yet. Press Run workflow, type ${ticker}, and come back in a few minutes.`, true); }
+  try { if (now?.ticker !== ticker) show(await load(s.file)); }
+  catch { page(null); now = null; return say("This page is out of date or didn't load. Run the stock again to fix it.", true); }
+  page("stock"); $("pick").value = ticker; openTab("stock", "tabs", TABS, ticker, tab);
+}
+addEventListener("hashchange", route);
+const tabNow = () => location.hash.split("/")[1] || "overview";
+$("pick").addEventListener("change", e => location.hash = `${e.target.value}/${location.hash.startsWith("#plan") ? "overview" : tabNow()}`);
+$("find").addEventListener("submit", e => { e.preventDefault(); const t = $("type").value.trim().toUpperCase(); if (t) location.hash = t; });
+const sizes = new ResizeObserver(() => { drawMoves(); drawYear(); drawFalls(); }); for (const id of ["moves", "year", "falls"]) sizes.observe($(id));
 
 load("stocks.json").then(list => {
   stocks = list;
-  if (!list.length) { $("find").hidden = true; return say("No forecasts yet. Follow the steps below to run your first one."); }
   $("pick").replaceChildren(...list.map(s => { const o = make("option", `${s.ticker}: ${s.name}`); o.value = s.ticker; return o; }));
-  choose(list[0].ticker);
-}).catch(() => say("The forecasts didn't load. Refresh the page to try again."));
+  return route();
+}).catch(() => say("The stocks didn't load. Refresh the page to try again."));
 }
 </script>
 </body>

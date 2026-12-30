@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       ticker:
-        description: "Stock ticker (like AAPL, TSLA or SPY)"
+        description: "One or more tickers (like AAPL or AAPL TSLA SPY), or PLAN for the $20 million plan"
         required: true
         default: "SPY"
 
@@ -21,7 +21,7 @@ concurrency:          # one run at a time
 jobs:
   forecast:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

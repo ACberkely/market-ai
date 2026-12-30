@@ -1,21 +1,13 @@
 """
-The two bigger sections of the website:
-  deep_analysis  looks closely at one stock: returns, trend, risk and the business
-  year_plan      a one-year, medium-risk plan for pretend money, tested on past years
-
+A close look at one stock: returns, trend, risk, the business and the news.
 market_ai.py uses this file, so you don't need to run it yourself.
 """
 import math
+import re
 
-import numpy as np
 import pandas as pd
 
 YEAR = 252                  # trading days in a year
-AIM = 10                    # medium risk: the whole plan should swing about 10% a year
-MOST = {"company": 60, "fund": 80}   # never put more than this % of the money in
-STOP = 10                   # sell everything if the plan falls this % below its highest point
-SMALLEST_TRADE = 0.02       # skip trades smaller than 2% of the money
-COST = 0.0005               # each trade costs 0.05%
 
 
 def number(x, digits=2):
@@ -45,7 +37,7 @@ def swing(price):
     return float(price.pct_change().iloc[-YEAR:].std() * math.sqrt(YEAR) * 100)
 
 
-# ---------- Section 1: the in-depth analysis ----------
+# ---------- The numbers ----------
 
 def return_since(price, start):
     """The % gain since a date, or None if the prices don't go back that far."""
@@ -84,7 +76,7 @@ def deep_analysis(prices, market, info):
     average50, average200 = price.rolling(50).mean(), price.rolling(200).mean()
     paid = float(prices["Dividends"].iloc[-YEAR:].sum()) if "Dividends" in prices else 0
     close = float(prices["Close"].iloc[-1])
-    return {
+    result = {
         "through": str(today.date()),
         "returns": returns, "years": years,
         "above50": round(float(price.iloc[-1] / average50.iloc[-1] - 1) * 100, 1),
@@ -104,107 +96,71 @@ def deep_analysis(prices, market, info):
         "debt": number(info.get("debtToEquity"), 0),
         "pe": number(info.get("trailingPE"), 1), "next_pe": number(info.get("forwardPE"), 1),
         "target": number(info.get("targetMeanPrice")), "analysts": number(info.get("numberOfAnalystOpinions"), 0),
+        "next_report": next_report(info, today),
     }
+    result["looks"] = rate(result)
+    return result
 
 
-# ---------- Section 2: the one-year plan ----------
-
-def follow_plan(price, average, first, share):
-    """
-    Follow the plan's rules day by day for up to a year, starting on day number `first`.
-    Each choice uses the day before's price, so it can't peek at the future.
-    Money that isn't in the stock earns nothing.
-    """
-    days, p, avg = price.index, price.to_numpy(), average.to_numpy()
-    begin = days[first]
-    checks = [begin + pd.DateOffset(months=m) for m in range(12)]
-    finish = begin + pd.DateOffset(years=1)
-    stock, cash, best, peak, deepest, stopped = 0.0, 1.0, 1.0, 1.0, 0.0, False
-    step, sales, goal = 0, 0, 0.0
-    for i in range(first, len(p)):
-        if i > first:
-            stock *= p[i] / p[i - 1]
-        # The safety stop looks at last night's total and sells at today's close.
-        total = stock + cash
-        if stock > 0 and i > first and last <= best * (1 - STOP / 100):
-            cash, stock = cash + stock * (1 - COST), 0.0
-            stopped, sales, goal = True, sales + 1, 0.0
-            best = stock + cash                    # the next stop counts from here
-        if step < 12 and days[i] >= checks[step]:
-            while step < 12 and days[i] >= checks[step]:
-                step += 1
-            rising = p[i - 1] > avg[i - 1]
-            stopped = stopped and not rising       # after a stop, wait for a rising trend
-            goal = 0.0 if stopped else share / 100 * min(step, 3) / 3 * (1 if rising else 0.5)
-            total = stock + cash
-            trade = goal * total - stock
-            if abs(trade) >= SMALLEST_TRADE * total:
-                stock, cash = stock + trade, cash - trade - abs(trade) * COST
-        last = stock + cash
-        best, peak = max(best, last), max(peak, last)
-        deepest = min(deepest, last / peak - 1)
-        if days[i] >= finish:
-            break
-    return {"money": stock + cash, "deepest": deepest * 100, "stops": sales, "step": step,
-            "share": stock / (stock + cash) * 100, "goal": goal * 100, "stopped": stopped, "end": i}
-
-
-def pick_share(price, limit):
-    """A jumpier stock gets a smaller share of the money."""
-    return int(min(limit, max(5, round(AIM / swing(price) * 100 / 5) * 5)))
-
-
-def test_plan(price, average, limit):
-    """Try the plan starting in every past month, next to buying once and holding."""
-    results = []
-    starts = pd.Series(range(len(price)), index=price.index).groupby([price.index.year, price.index.month]).first()
-    for first in starts:
-        if first <= YEAR or price.index[first] + pd.DateOffset(years=1) > price.index[-1]:
-            continue
-        run = follow_plan(price, average, first, pick_share(price.iloc[:first], limit))
-        held = price.iloc[first:run["end"] + 1]
-        results.append({"start": price.index[first], "plan": (run["money"] - 1) * 100, "plan_fall": run["deepest"],
-                        "stopped": run["stops"] > 0, "hold": float(held.iloc[-1] / held.iloc[0] - 1) * 100,
-                        "hold_fall": float((held / held.cummax() - 1).min()) * 100})
-    if len(results) < 24:
+def next_report(info, today):
+    """The day of the next earnings report, if Yahoo knows it."""
+    stamp = number(info.get("earningsTimestampStart") or info.get("earningsTimestamp"), 0)
+    if stamp is None:
         return None
-    r = pd.DataFrame(results)
-
-    def summary(name):
-        x = r[name]
-        return {"bad": round(float(x.quantile(0.1)), 1), "middle": round(float(x.median()), 1),
-                "good": round(float(x.quantile(0.9)), 1), "worst": round(float(x.min()), 1),
-                "lost": round(float((x < 0).mean()) * 100), "fall": round(float(r[name + "_fall"].median()), 1),
-                "worst_fall": round(float(r[name + "_fall"].min()), 1)}
-    return {"starts": len(r), "from": str(r["start"].iloc[0].date()), "to": str(price.index[-1].date()),
-            "plan": summary("plan"), "hold": summary("hold"), "stopped": round(float(r["stopped"].mean()) * 100)}
+    date = pd.Timestamp(stamp, unit="s")
+    return str(date.date()) if date > today else None
 
 
-def year_plan(prices, kind, old):
-    """Make a new plan, or keep following the old one until its year is over."""
-    price = by_day(prices)
-    average = price.rolling(200).mean()
-    today = price.index[-1]
-    limit = MOST["fund" if kind in ("ETF", "MUTUALFUND", "INDEX") else "company"]
+def rate(a):
+    """Rate each area good, ok or bad with simple fixed cutoffs. Areas with no numbers are left out."""
+    def look(good, bad):
+        return "good" if good else "bad" if bad else "ok"
 
-    # Changing a plan halfway would be cheating, so an old one stays until it finishes.
-    if old and today < pd.Timestamp(old["made"]) + pd.DateOffset(years=1, days=7):
-        plan = {k: old[k] for k in ("made", "share", "limit", "swing", "test")}
-    else:
-        plan = {"made": str(today.date()), "share": pick_share(price, limit), "limit": limit,
-                "swing": round(swing(price), 1), "test": test_plan(price, average, limit)}
-    plan.update({"aim": AIM, "stop": STOP, "through": str(today.date()),
-                 "price": round(float(prices["Close"].iloc[-1]), 2),
-                 "average200": round(float(prices["Close"].iloc[-200:].mean()), 2),
-                 "rising": bool(price.iloc[-1] > average.iloc[-1])})
+    looks = {}
+    up, rising = a["above200"] > 0, a["average200_rising"]
+    looks["trend"] = look(up and rising, not up and not rising)
+    year = next((r for r in a["returns"] if r["period"] == "1 year"), None)
+    if year and year["market"] is not None:
+        gap = year["stock"] - year["market"]
+        looks["market"] = look(gap > 3, gap < -3)
+    if a["sales_growth"] is not None:
+        profit = a["profit_growth"]
+        looks["growth"] = look(a["sales_growth"] >= 8 and (profit is None or profit >= 0), a["sales_growth"] < 0)
+    if a["margin"] is not None:
+        looks["profit"] = look(a["margin"] >= 15, a["margin"] < 5)
+    pe = a["next_pe"] if (a["next_pe"] or 0) > 0 else a["pe"]
+    if (pe or 0) > 0:
+        looks["price"] = look(pe < 18, pe > 30)
+    looks["risk"] = look(a["swing"] < 20, a["swing"] > 35)
+    return looks
 
-    # The plan starts on the first trading day after it was made.
-    after = np.flatnonzero(price.index > pd.Timestamp(plan["made"]))
-    if len(after):
-        first = int(after[0])
-        run = follow_plan(price, average, first, plan["share"])
-        plan["progress"] = {"started": str(price.index[first].date()), "ended": str(price.index[run["end"]].date()),
-                            "change": round((run["money"] - 1) * 100, 1), "share": round(run["share"], 1),
-                            "goal": round(run["goal"], 1), "step": run["step"], "stopped": run["stopped"],
-                            "hold": round(float(price.iloc[run["end"]] / price.iloc[first] - 1) * 100, 1)}
-    return plan
+
+# ---------- The news ----------
+
+TOPICS = [      # the first match wins
+    ("Legal trouble", r"lawsuit|sues|sued|probe|investigat|antitrust|court|judge|fined|regulator"),
+    ("Deals", r"acqui|merger|buyout|takeover|partnership|\bdeal\b"),
+    ("Analysts", r"upgrade|downgrade|price target|analyst|rating"),
+    ("Earnings", r"earnings|profit|revenue|sales|quarter|guidance|results|forecast"),
+    ("Products", r"launch|unveil|introduc|release|new product"),
+]
+GOOD_WORDS = r"\b(beats?|surges?|soars?|jumps?|gains?|rall(?:y|ies)|rises?|record|upgrade[sd]?|wins?|tops?|strong|raises?|boosts?|outperforms?|bullish|climbs?)\b"
+BAD_WORDS = r"\b(miss(?:es)?|falls?|drops?|plunges?|sinks?|slumps?|slides?|cuts?|downgrade[sd]?|lawsuit|sues|probe|recalls?|weak|warns?|warning|loss(?:es)?|layoffs?|fears?|bearish|tumbles?|risks?|crash(?:es)?)\b"
+
+
+def read_news(items):
+    """Tidy up Yahoo's headlines and guess each one's topic and tone from its words."""
+    news = []
+    for item in items or []:
+        item = item.get("content") or item
+        title = (item.get("title") or "").strip()
+        link = ((item.get("clickThroughUrl") or {}).get("url") or (item.get("canonicalUrl") or {}).get("url") or "")
+        if not title or not link.startswith("https://") or title in [n["title"] for n in news]:
+            continue
+        words = title.lower()
+        good, bad = len(re.findall(GOOD_WORDS, words)), len(re.findall(BAD_WORDS, words))
+        news.append({"title": title[:200], "link": link, "date": (item.get("pubDate") or "")[:10],
+                     "source": (item.get("provider") or {}).get("displayName") or "Yahoo Finance",
+                     "topic": next((name for name, find in TOPICS if re.search(find, words)), "General"),
+                     "tone": "good" if good > bad else "bad" if bad > good else "neutral"})
+    return news[:10]

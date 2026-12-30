@@ -7,10 +7,9 @@ Pick a stock, press a button, and an AI makes a 4-layer forecast for the next tr
 3. **Confidence:** the chance of each one
 4. **Reasons:** the clues that mattered most
 
-Two bigger sections go further:
+Every stock also gets its own sections for the price, the business, the risk and the latest news headlines.
 
-- **In-depth analysis:** checks the trend, growth, profit, price tag and risk, and compares the stock with the S&P 500.
-- **One-year plan:** a medium-risk practice plan with dates, amounts and rules, tested on past years. A plan stays the same until its year is over, so the website can show how it's really doing.
+**The $20 million plan** is a one-year, medium-risk mix of the whole market, made with pretend money. It stays the same until its year is over, so the website can show how it's really doing.
 
 The website also shows facts about the stock and keeps a track record of every forecast, including the wrong ones.
 
@@ -19,7 +18,7 @@ The website also shows facts about the stock and keeps a track record of every f
 ## Run a forecast
 1. Open the **Actions** tab.
 2. Click **Run a forecast** on the left, then **Run workflow**.
-3. Type a ticker, such as `AAPL`, and press the green button.
+3. Type one ticker, such as `AAPL`, or several, such as `AAPL TSLA NVDA`. Type `PLAN` to make or update the $20 million plan. Then press the green button.
 4. Wait a few minutes, then refresh the website.
 
 There is no schedule. It only runs when you ask.
@@ -33,7 +32,9 @@ There is no schedule. It only runs when you ask.
 | File | Job |
 |---|---|
 | `market_ai.py` | downloads prices, trains the AI, tests it and saves the forecast |
-| `analysis.py` | makes the in-depth analysis and the one-year plan |
+| `analysis.py` | looks closely at the price, business, risk and news |
+| `portfolio.py` | makes the $20 million plan |
+| `site/data/market-view.json` | the market news behind the plan, written by hand |
 | `site/index.html` | the website |
 | `site/data/` | saved forecasts |
 | `.github/workflows/run.yml` | the agent that runs when you press the button |
