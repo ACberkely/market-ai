@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Technology",
   "industry": "Communication Equipment",
-  "market_cap": 540608200704,
+  "market_cap": 540233662464,
   "does": "Cisco Systems, Inc. designs, develops, and sells technologies to power, help, secure, and draw insights from the internet in the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and China.",
   "currency": "USD",
   "price": 134.95
@@ -20,7 +20,7 @@
   "calmest_happened": 14.0,
   "riskiest_said": 43.4,
   "riskiest_happened": 46.4,
-  "ai_money": 2628,
+  "ai_money": 2636,
   "hold_money": 2957
  },
  "forecasts": [
@@ -1277,7 +1277,7 @@
   "profit_growth": 58.3,
   "margin": 22.3,
   "debt": 61.0,
-  "pe": 36.5,
+  "pe": 36.4,
   "next_pe": 22.7,
   "target": 129.04,
   "analysts": 24.0,
