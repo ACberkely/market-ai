@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Technology",
   "industry": "Communication Equipment",
-  "market_cap": 539346599936,
+  "market_cap": 540608200704,
   "does": "Cisco Systems, Inc. designs, develops, and sells technologies to power, help, secure, and draw insights from the internet in the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and China.",
   "currency": "USD",
   "price": 134.95
@@ -14,13 +14,13 @@
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 27.0,
+  "direction_ai": 27.3,
   "direction_simple": 22.7,
   "calmest_said": 12.1,
   "calmest_happened": 14.0,
-  "riskiest_said": 43.5,
+  "riskiest_said": 43.4,
   "riskiest_happened": 46.4,
-  "ai_money": 2658,
+  "ai_money": 2628,
   "hold_money": 2957
  },
  "forecasts": [
@@ -1277,8 +1277,8 @@
   "profit_growth": 58.3,
   "margin": 22.3,
   "debt": 61.0,
-  "pe": 36.4,
-  "next_pe": 22.6,
+  "pe": 36.5,
+  "next_pe": 22.7,
   "target": 129.04,
   "analysts": 24.0,
   "next_report": "2027-02-10",
@@ -1317,14 +1317,6 @@
    "tone": "neutral"
   },
   {
-   "title": "Arista Stock Prices In Growth Management Expects To Slow",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/arista-stock-prices-growth-management-164008061.html",
-   "date": "2026-12-30",
-   "source": "Trefis",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "Cisco Stock Leads a Surprising Wall Street Shift for 2027",
    "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-stock-leads-surprising-wall-153232546.html",
    "date": "2026-12-30",
@@ -1341,36 +1333,44 @@
    "tone": "good"
   },
   {
-   "title": "Cybersecurity Stocks Rise After Alphabet Discloses Google Gemini Breach",
-   "link": "https://finance.yahoo.com/technology/ai/articles/cybersecurity-stocks-rise-alphabet-discloses-150744207.html",
+   "title": "Cisco Stock Passes HSBC's $133 Target. Where Does Growth Come From Now?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-stock-passes-hsbcs-133-105302874.html",
    "date": "2026-12-30",
-   "source": "MT Newswires",
+   "source": "GuruFocus.com",
    "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Cisco Stock Hits a Record as AI Sales Head Toward $9 Billion",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-stock-hits-record-ai-201026723.html",
+   "date": "2026-12-29",
+   "source": "GuruFocus.com",
+   "topic": "Earnings",
    "tone": "good"
   },
   {
-   "title": "Musk: SpaceX Has \u201cPlenty of Excess Compute\u201d; the Bottleneck Is NVLink and Ethernet. That\u2019s Where Nvidia\u2019s Next Edge Is",
-   "link": "https://finance.yahoo.com/technology/ai/articles/musk-spacex-plenty-excess-compute-130632432.html",
-   "date": "2026-12-30",
-   "source": "TIKR",
+   "title": "Zacks.com featured highlights include Micron Technology, Cisco Systems and TD SYNNEX",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-com-featured-highlights-micron-133700677.html",
+   "date": "2026-12-29",
+   "source": "Zacks",
    "topic": "General",
    "tone": "neutral"
   },
   {
-   "title": "Cybersecurity stocks\u2019 2027 upside potential: Biggest names compared",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/cybersecurity-stocks-2027-upside-potential-125645088.html",
-   "date": "2026-12-30",
-   "source": "Investing.com",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "How Far Could Broadcom Stock Fall Next Year?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/far-could-broadcom-stock-fall-124009411.html",
-   "date": "2026-12-30",
+   "title": "Cisco Stock's Risk Is Hiding In Its Product Margin",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-stocks-risk-hiding-product-130019969.html",
+   "date": "2026-12-29",
    "source": "Trefis",
    "topic": "General",
    "tone": "bad"
+  },
+  {
+   "title": "The Zacks Analyst Blog Highlights Apple, Visa, Cisco Systems, XMax and Perma-Pipe International",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-apple-125500880.html",
+   "date": "2026-12-29",
+   "source": "Zacks",
+   "topic": "Analysts",
+   "tone": "neutral"
   }
  ],
  "moves": [
