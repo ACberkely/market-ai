@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Energy",
   "industry": "Oil & Gas E&P",
-  "market_cap": 163954409472,
+  "market_cap": 163859824640,
   "does": "ConocoPhillips explores for, produces, transports, and markets crude oil, bitumen, natural gas, liquefied natural gas (LNG), and natural gas liquids. It operates in five segments: Alaska; Lower 48; Canada; Europe, Middle East and North Africa; and Asia Pacific.",
   "currency": "USD",
   "price": 139.56
@@ -14,13 +14,13 @@
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 26.6,
+  "direction_ai": 26.5,
   "direction_simple": 25.8,
   "calmest_said": 10.5,
   "calmest_happened": 12.3,
   "riskiest_said": 36.2,
   "riskiest_happened": 33.0,
-  "ai_money": 1177,
+  "ai_money": 1209,
   "hold_money": 1360
  },
  "forecasts": [
@@ -1231,59 +1231,11 @@
  },
  "news": [
   {
-   "title": "These 3 Energy Stocks Keep Raising Their Dividends and One Did It Twice in 2026",
-   "link": "https://finance.yahoo.com/energy/articles/3-energy-stocks-keep-raising-194746063.html",
-   "date": "2026-12-30",
-   "source": "24/7 Wall St.",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "ConocoPhillips (COP) Stock Looks Cheap As Its 116% Five Year Run Continues",
    "link": "https://finance.yahoo.com/markets/stocks/articles/conocophillips-cop-stock-looks-cheap-151044218.html",
    "date": "2026-12-30",
    "source": "Simply Wall St.",
    "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Crude Oil Prices Today: What\u2019s Driving WTI and What Investors Should Watch Next",
-   "link": "https://finance.yahoo.com/markets/commodities/articles/crude-oil-prices-today-driving-145459878.html",
-   "date": "2026-12-30",
-   "source": "24/7 Wall St.",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Chevron Stayed in Venezuela When Exxon Walked Away. History Shows How That Strategy Plays Out.",
-   "link": "https://finance.yahoo.com/energy/articles/chevron-stayed-venezuela-exxon-walked-140538106.html",
-   "date": "2026-12-30",
-   "source": "24/7 Wall St.",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Are Current Oil Prices Still Favorable for EOG Resources' Operations?",
-   "link": "https://finance.yahoo.com/energy/articles/current-oil-prices-still-favorable-134500123.html",
-   "date": "2026-12-30",
-   "source": "Zacks",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "3 Oil Stocks to Watch as Investors Weigh Crude Price Risks for 2027",
-   "link": "https://finance.yahoo.com/energy/articles/3-oil-stocks-watch-investors-134200408.html",
-   "date": "2026-12-30",
-   "source": "Zacks",
-   "topic": "General",
-   "tone": "bad"
-  },
-  {
-   "title": "ExxonMobil's Fuel Profit Isn't All From The Shortage",
-   "link": "https://finance.yahoo.com/energy/articles/exxonmobils-fuel-profit-isnt-shortage-124511510.html",
-   "date": "2026-12-30",
-   "source": "Trefis",
-   "topic": "Earnings",
    "tone": "neutral"
   },
   {
@@ -1295,20 +1247,68 @@
    "tone": "neutral"
   },
   {
-   "title": "Oil Could Hit $90 in 2027, per Paul Sankey. Exxon Holders Should Hope He\u2019s Right",
-   "link": "https://finance.yahoo.com/energy/articles/oil-could-hit-90-2027-005021732.html",
-   "date": "2026-12-30",
-   "source": "TIKR",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "How Many Shares of Murphy Oil, Devon Energy or ConocoPhillips Pay $1,000 a Month in Dividends?",
    "link": "https://finance.yahoo.com/markets/stocks/articles/many-shares-murphy-oil-devon-000246658.html",
    "date": "2026-12-30",
    "source": "TIKR",
    "topic": "General",
    "tone": "neutral"
+  },
+  {
+   "title": "ConocoPhillips (COP) Gains As Market Dips: What You Should Know",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/conocophillips-cop-gains-market-dips-220004870.html",
+   "date": "2026-12-29",
+   "source": "Zacks",
+   "topic": "General",
+   "tone": "good"
+  },
+  {
+   "title": "How Many Shares of EOG Resources or ConocoPhillips Pay $1,000 a Month in Dividends?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/many-shares-eog-resources-conocophillips-193026053.html",
+   "date": "2026-12-29",
+   "source": "TIKR",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Too Late To Buy ConocoPhillips After A 55% Year?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/too-buy-conocophillips-55-151532717.html",
+   "date": "2026-12-29",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "How ConocoPhillips' Strong Cash Flow Fuels Upstream Growth Prospects",
+   "link": "https://finance.yahoo.com/energy/articles/conocophillips-strong-cash-flow-fuels-135300909.html",
+   "date": "2026-12-29",
+   "source": "Zacks",
+   "topic": "General",
+   "tone": "good"
+  },
+  {
+   "title": "DVN vs. COP: Which Oil Stock Has More Potential for Long-Term Growth?",
+   "link": "https://finance.yahoo.com/energy/articles/dvn-vs-cop-oil-stock-152900355.html",
+   "date": "2026-12-28",
+   "source": "Zacks",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Why ConocoPhillips' Low Debt Matters in a Volatile Energy Market",
+   "link": "https://finance.yahoo.com/energy/articles/why-conocophillips-low-debt-matters-144500713.html",
+   "date": "2026-12-28",
+   "source": "Zacks",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Are Middle East Supply Risks Altering The Investment Case For ConocoPhillips Stock?",
+   "link": "https://finance.yahoo.com/energy/articles/middle-east-supply-risks-altering-001408246.html",
+   "date": "2026-12-24",
+   "source": "Simply Wall St.",
+   "topic": "General",
+   "tone": "bad"
   }
  ],
  "moves": [

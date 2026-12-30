@@ -14,13 +14,13 @@
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 29.7,
+  "direction_ai": 30.0,
   "direction_simple": 29.8,
   "calmest_said": 10.6,
   "calmest_happened": 11.2,
   "riskiest_said": 26.3,
-  "riskiest_happened": 20.7,
-  "ai_money": 1006,
+  "riskiest_happened": 20.1,
+  "ai_money": 1018,
   "hold_money": 1084
  },
  "forecasts": [

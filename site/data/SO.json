@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Utilities",
   "industry": "Utilities - Regulated Electric",
-  "market_cap": 108573155328,
+  "market_cap": 108578979840,
   "does": "The Southern Company, through its subsidiaries, engages in the sale of electricity. The company offers electric service to retail customers and wholesale customers; and energy-related products and services to natural gas choice markets.",
   "currency": "USD",
   "price": 94.09
@@ -1231,38 +1231,6 @@
  },
  "news": [
   {
-   "title": "Southern's Data Center Growth Faces Dilution Risk",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/southerns-data-center-growth-faces-182050803.html",
-   "date": "2026-12-30",
-   "source": "Trefis",
-   "topic": "General",
-   "tone": "bad"
-  },
-  {
-   "title": "Constellation Energy's Best Case Is Power It Already Makes",
-   "link": "https://finance.yahoo.com/energy/articles/constellation-energys-best-case-power-142018456.html",
-   "date": "2026-12-30",
-   "source": "Trefis",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Want $6,600 In Passive Income? Invest $100,000 In Each of These 2 Utility Stocks",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/want-6-600-passive-income-141754909.html",
-   "date": "2026-12-30",
-   "source": "24/7 Wall St.",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "4 Dividend Stocks That Have Paid Retirees Through Every Recession Since 2000",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/4-dividend-stocks-paid-retirees-140047227.html",
-   "date": "2026-12-25",
-   "source": "24/7 Wall St.",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "How Many Shares of Southern Company, WEC Energy or Duke Energy Pay $1,000 a Month in Dividends?",
    "link": "https://finance.yahoo.com/markets/stocks/articles/many-shares-southern-company-wec-165101598.html",
    "date": "2026-12-24",
@@ -1295,18 +1263,50 @@
    "tone": "neutral"
   },
   {
-   "title": "XLU Sits 10% Below Its February High",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/xlu-sits-10-below-february-132035606.html",
-   "date": "2026-12-22",
-   "source": "Trefis",
+   "title": "Better Dividend Stock for Retirees: Southern Company vs. Regions Financial",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/better-dividend-stock-retirees-southern-120749855.html",
+   "date": "2026-12-20",
+   "source": "TIKR",
    "topic": "General",
    "tone": "neutral"
   },
   {
-   "title": "How to Build $900 a Month in Tax-Free Dividend Income Inside a Roth IRA With 3 Utility Stocks",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/build-900-month-tax-free-131745398.html",
-   "date": "2026-12-22",
+   "title": "Better Dividend Stock for Retirees: Southern Company vs. Avery Dennison",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/better-dividend-stock-retirees-southern-143817175.html",
+   "date": "2026-12-19",
+   "source": "TIKR",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Better Dividend Stock: EOG Resources vs. Southern Company",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/better-dividend-stock-eog-resources-230716196.html",
+   "date": "2026-12-18",
+   "source": "TIKR",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Southern Company\u2019s Data Center Electricity Usage Jumped 59% but Duke Energy Offers a Higher Dividend Yield",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/southern-company-data-center-electricity-131755800.html",
+   "date": "2026-12-17",
    "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Is Southern (SO) Reasonable After A 63% Five Year Run?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/southern-reasonable-63-five-run-111120548.html",
+   "date": "2026-12-17",
+   "source": "Simply Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Southern (SO) Faces FERC Complaint Over Regional Grid Planning",
+   "link": "https://finance.yahoo.com/energy/articles/southern-faces-ferc-complaint-over-101008985.html",
+   "date": "2026-12-17",
+   "source": "Simply Wall St.",
    "topic": "General",
    "tone": "neutral"
   }

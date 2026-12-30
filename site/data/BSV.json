@@ -14,13 +14,13 @@
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 24.1,
+  "direction_ai": 24.9,
   "direction_simple": 24.1,
-  "calmest_said": 22.2,
-  "calmest_happened": 35.8,
-  "riskiest_said": 53.6,
-  "riskiest_happened": 45.3,
-  "ai_money": 973,
+  "calmest_said": 22.0,
+  "calmest_happened": 36.3,
+  "riskiest_said": 53.5,
+  "riskiest_happened": 45.8,
+  "ai_money": 966,
   "hold_money": 1112
  },
  "forecasts": [
@@ -1284,14 +1284,6 @@
    "tone": "neutral"
   },
   {
-   "title": "Best Bond ETFs to Buy Now",
-   "link": "https://finance.yahoo.com/markets/options/articles/best-bond-etfs-buy-200416781.html",
-   "date": "2026-11-18",
-   "source": "Kiplinger",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "Treasury Yields Just Hit 4.88%, Changing the Math for Dividend Investors",
    "link": "https://finance.yahoo.com/markets/options/articles/treasury-yields-just-hit-4-161722268.html",
    "date": "2026-11-16",
@@ -1304,6 +1296,14 @@
    "link": "https://finance.yahoo.com/markets/options/articles/short-term-bond-etf-better-191000267.html",
    "date": "2026-11-15",
    "source": "Motley Fool",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "3 Vanguard Bond ETFs That Mail Retirees a Check Every Month. Here\u2019s What They Paid",
+   "link": "https://finance.yahoo.com/markets/options/articles/3-vanguard-bond-etfs-mail-184009700.html",
+   "date": "2026-11-03",
+   "source": "24/7 Wall St.",
    "topic": "General",
    "tone": "neutral"
   }

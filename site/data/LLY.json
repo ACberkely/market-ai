@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Healthcare",
   "industry": "Drug Manufacturers - General",
-  "market_cap": 1194043768832,
+  "market_cap": 1193883336704,
   "does": "Eli Lilly and Company discovers, develops, manufactures, and markets human pharmaceutical products in the United States, Europe, China, Japan, and internationally.",
   "currency": "USD",
   "price": 1350.39
@@ -14,13 +14,13 @@
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 21.8,
+  "direction_ai": 21.7,
   "direction_simple": 18.9,
   "calmest_said": 24.1,
   "calmest_happened": 32.4,
   "riskiest_said": 44.9,
   "riskiest_happened": 52.5,
-  "ai_money": 1418,
+  "ai_money": 1417,
   "hold_money": 1787
  },
  "forecasts": [
@@ -1231,83 +1231,83 @@
  },
  "news": [
   {
-   "title": "Forget Novo Nordisk. This Weight Loss Stock Is the Smarter Buy Heading Into 2027.",
-   "link": "https://finance.yahoo.com/healthcare/articles/forget-novo-nordisk-weight-loss-185002512.html",
-   "date": "2026-12-30",
-   "source": "Motley Fool",
-   "topic": "General",
-   "tone": "bad"
-  },
-  {
-   "title": "Merck, Lilly, Teva and United Therapeutics emerge as BofA's top picks for 2027",
-   "link": "https://finance.yahoo.com/healthcare/articles/merck-lilly-teva-united-therapeutics-171000886.html",
-   "date": "2026-12-30",
-   "source": "Proactive",
-   "topic": "General",
-   "tone": "good"
-  },
-  {
-   "title": "Grab Holdings (GRAB): Significant Insider Buys and $900M Capital Return Plan Support Bullish Thesis",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/grab-holdings-grab-significant-insider-160700710.html",
-   "date": "2026-12-30",
-   "source": "Insider Monkey",
-   "topic": "General",
-   "tone": "good"
-  },
-  {
-   "title": "Rockwell Automation (ROK) Positioned at the Intersection of U.S. Reshoring and AI Automation",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/rockwell-automation-rok-positioned-intersection-155900652.html",
-   "date": "2026-12-30",
-   "source": "Insider Monkey",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Matador Resources (MTDR) Upgraded Full-Year Production and CapEx Guidance Following Record Quarter",
-   "link": "https://finance.yahoo.com/energy/articles/matador-resources-mtdr-upgraded-full-154741748.html",
-   "date": "2026-12-30",
-   "source": "Insider Monkey",
-   "topic": "Analysts",
-   "tone": "good"
-  },
-  {
-   "title": "Is the Recent Share Price Decline Creating an Opportunity in Abbott Laboratories (ABT)?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/recent-share-price-decline-creating-154206310.html",
-   "date": "2026-12-30",
-   "source": "Insider Monkey",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "$1 Million In XLV Or GLD Became About $3 Million In Ten Years",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/1-million-xlv-gld-became-144007487.html",
-   "date": "2026-12-30",
-   "source": "Trefis",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "3 Ways AI Could Change Our Minds By 2040. Which Is Likely?",
-   "link": "https://finance.yahoo.com/technology/ai/articles/3-ways-ai-could-change-143532033.html",
-   "date": "2026-12-30",
-   "source": "Trefis",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Novo Nordisk Lost Its Crown, Launched a Pill, and Everyone Left\u2014I Can\u2019t Stop Buying",
-   "link": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-lost-crown-launched-135959081.html",
-   "date": "2026-12-30",
-   "source": "24/7 Wall St.",
-   "topic": "Products",
-   "tone": "neutral"
-  },
-  {
    "title": "We May Be Witnessing a Historic Rotation Into Healthcare Stocks (and I'm Not Talking About Eli Lilly)",
    "link": "https://finance.yahoo.com/healthcare/articles/may-witnessing-historic-rotation-healthcare-132402346.html",
    "date": "2026-12-30",
    "source": "Motley Fool",
    "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Own Eli Lilly? Its Supply Quiet Is Good News",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/own-eli-lilly-supply-quiet-121539800.html",
+   "date": "2026-12-30",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "What Are Eli Lilly Stock Holders Overlooking?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-stock-holders-overlooking-202740300.html",
+   "date": "2026-12-29",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Great News for Eli Lilly Investors Heading Into 2027",
+   "link": "https://finance.yahoo.com/healthcare/articles/great-news-eli-lilly-investors-122501069.html",
+   "date": "2026-12-29",
+   "source": "Motley Fool",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Eli Lilly Is Probably \u201cthe Most Important Non-AI Stock.\u201d Only About 10% of Eligible Americans Get Obesity Care, CEO Says",
+   "link": "https://finance.yahoo.com/healthcare/articles/eli-lilly-probably-most-important-112921214.html",
+   "date": "2026-12-29",
+   "source": "TIKR",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "$10,000 In Eli Lilly Became $79,700. In Peloton, It Became $382.",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/10-000-eli-lilly-became-111149289.html",
+   "date": "2026-12-29",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Eli Lilly (LLY) Stock May Be 23% Undervalued After Raised 2026 Guidance",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-lly-stock-may-060438384.html",
+   "date": "2026-12-29",
+   "source": "Simply Wall St.",
+   "topic": "Earnings",
+   "tone": "neutral"
+  },
+  {
+   "title": "Eli Lilly is Up 25%, With 25 Buys and 2 Sells, and a $1,530+ Consensus Target",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-25-25-buys-140332585.html",
+   "date": "2026-12-28",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Weight-Loss Wars Heat Up Ahead Of 2027 \u2014 NVO, LLY, GPCR, ABBV And AMGN Lead Biotech\u2019s Year-End Watchlist",
+   "link": "https://finance.yahoo.com/healthcare/articles/weight-loss-wars-heat-ahead-130810157.html",
+   "date": "2026-12-28",
+   "source": "Stocktwits",
+   "topic": "General",
+   "tone": "bad"
+  },
+  {
+   "title": "Eli Lilly Is Up 24.9% in 2026 While Novo Fell 24.4%. Glemway\u2019s January Launch Is the Next Test",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-24-9-2026-083720719.html",
+   "date": "2026-12-28",
+   "source": "TIKR",
+   "topic": "Products",
    "tone": "neutral"
   }
  ],

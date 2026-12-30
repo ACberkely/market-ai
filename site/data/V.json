@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Financial Services",
   "industry": "Credit Services",
-  "market_cap": 826453131264,
+  "market_cap": 826294665216,
   "does": "Visa Inc. operates as a payments technology company in the United States and internationally. It operates VisaNet, a transaction processing network that enables authorization, clearing, and settlement of payment transactions.",
   "currency": "USD",
   "price": 446.89
@@ -20,7 +20,7 @@
   "calmest_happened": 14.5,
   "riskiest_said": 32.7,
   "riskiest_happened": 24.6,
-  "ai_money": 1482,
+  "ai_money": 1495,
   "hold_money": 1609
  },
  "forecasts": [
@@ -1231,68 +1231,12 @@
  },
  "news": [
   {
-   "title": "Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend?",
-   "link": "https://finance.yahoo.com/markets/crypto/articles/circle-internet-vs-strategy-cryptoccurrency-194200772.html",
-   "date": "2026-12-30",
-   "source": "Motley Fool",
-   "topic": "Earnings",
-   "tone": "neutral"
-  },
-  {
-   "title": "5 Stocks From Warren Buffett\u2019s Final Portfolio as CEO That Beat Coca-Cola on Dividend Growth",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-warren-buffett-final-193812791.html",
-   "date": "2026-12-30",
-   "source": "Insider Monkey",
-   "topic": "General",
-   "tone": "good"
-  },
-  {
-   "title": "Berkshire Sold These 5 Stocks After Warren Buffett Stepped Down as CEO. Each Beat Its 22.73% Return",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/berkshire-sold-5-stocks-warren-190521671.html",
-   "date": "2026-12-30",
-   "source": "Insider Monkey",
-   "topic": "General",
-   "tone": "good"
-  },
-  {
-   "title": "Metaplanet plans a Bitcoin rewards card weeks after dropping its 100,000 BTC target",
-   "link": "https://finance.yahoo.com/markets/crypto/articles/metaplanet-plans-bitcoin-rewards-card-142731542.html",
-   "date": "2026-12-30",
-   "source": "Coinspeaker",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "A $50 Billion Hedge Fund Has 30% of Its Stock Portfolio in GE Aerospace. It\u2019s Climbed 14% Since Sept. 30",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/50-billion-hedge-fund-30-110633533.html",
-   "date": "2026-12-30",
-   "source": "TIKR",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "Missed Visa (V)'s Rally? What Holders Had To Believe",
    "link": "https://finance.yahoo.com/markets/stocks/articles/missed-visa-v-rally-holders-080904223.html",
    "date": "2026-12-30",
    "source": "Simply Wall St.",
    "topic": "General",
    "tone": "good"
-  },
-  {
-   "title": "Polygon Tops $1 Trillion in Stablecoin Transfers in Record 2026",
-   "link": "https://finance.yahoo.com/markets/crypto/articles/polygon-tops-1-trillion-stablecoin-222800981.html",
-   "date": "2026-12-29",
-   "source": "CryptoProwl",
-   "topic": "General",
-   "tone": "good"
-  },
-  {
-   "title": "All 30 Dow Jones Stocks Ranked: Buy, Sell or Hold?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/30-dow-jones-stocks-ranked-172932725.html",
-   "date": "2026-12-29",
-   "source": "Kiplinger",
-   "topic": "General",
-   "tone": "neutral"
   },
   {
    "title": "Own Visa? Mastercard Leans Less On US Shoppers",
@@ -1308,6 +1252,62 @@
    "date": "2026-12-29",
    "source": "24/7 Wall St.",
    "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "The Zacks Analyst Blog Highlights Apple, Visa, Cisco Systems, XMax and Perma-Pipe International",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-apple-125500880.html",
+   "date": "2026-12-29",
+   "source": "Zacks",
+   "topic": "Analysts",
+   "tone": "neutral"
+  },
+  {
+   "title": "Halan taps Modupay to roll out Visa prepaid cards in Egypt",
+   "link": "https://finance.yahoo.com/news/halan-taps-modupay-roll-visa-104230578.html",
+   "date": "2026-12-29",
+   "source": "Electronic Payments",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Top Analyst Reports for Apple, Visa & Cisco",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/top-analyst-reports-apple-visa-202500132.html",
+   "date": "2026-12-28",
+   "source": "Zacks",
+   "topic": "Analysts",
+   "tone": "good"
+  },
+  {
+   "title": "Visa (V) Targets Telehealth Payments With A New Risk And Authentication Suite",
+   "link": "https://finance.yahoo.com/healthcare/articles/visa-v-targets-telehealth-payments-180543969.html",
+   "date": "2026-12-28",
+   "source": "Simply Wall St.",
+   "topic": "General",
+   "tone": "bad"
+  },
+  {
+   "title": "Is Visa Stock Safe For Money You Need Soon?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/visa-stock-safe-money-soon-150504967.html",
+   "date": "2026-12-28",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Visa Just Hit a Record High After a 24.5% Run Since September: Take Profits, or Buy More?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/visa-just-hit-record-high-085540402.html",
+   "date": "2026-12-28",
+   "source": "TIKR",
+   "topic": "Earnings",
+   "tone": "good"
+  },
+  {
+   "title": "Mastercard Just Raised Its Quarterly Dividend to $1 but Visa Is Growing Its Payout Faster",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/mastercard-just-raised-quarterly-dividend-140731715.html",
+   "date": "2026-12-27",
+   "source": "24/7 Wall St.",
+   "topic": "Earnings",
    "tone": "neutral"
   }
  ],

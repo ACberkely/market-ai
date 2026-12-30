@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Industrials",
   "industry": "Railroads",
-  "market_cap": 173094469632,
+  "market_cap": 173063553024,
   "does": "Union Pacific Corporation, through its subsidiary, Union Pacific Railroad Company, operates in the railroad business in the United States.",
   "currency": "USD",
   "price": 293.47
@@ -20,7 +20,7 @@
   "calmest_happened": 14.0,
   "riskiest_said": 32.0,
   "riskiest_happened": 19.0,
-  "ai_money": 1248,
+  "ai_money": 1260,
   "hold_money": 1219
  },
  "forecasts": [
@@ -1247,34 +1247,10 @@
    "tone": "neutral"
   },
   {
-   "title": "These 3 Industrial Giants Generate More Cash Than They Need to Cover Their Dividends",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/3-industrial-giants-generate-more-161729125.html",
-   "date": "2026-12-30",
-   "source": "24/7 Wall St.",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Berkshire\u2019s BNSF Could Add \u201cAlmost $600 Million a Year\u201d Without a Single New Customer, per Kyle Grieve",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/berkshire-bnsf-could-add-almost-233004829.html",
-   "date": "2026-12-29",
-   "source": "TIKR",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "Is It Too Late To Buy Union Pacific Stock?",
    "link": "https://finance.yahoo.com/markets/stocks/articles/too-buy-union-pacific-stock-153503716.html",
    "date": "2026-12-29",
    "source": "Trefis",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Year in Review: Five Logistics M&As Shaking Up Apparel Supply Chains",
-   "link": "https://finance.yahoo.com/small-business/articles/review-five-logistics-m-shaking-153000643.html",
-   "date": "2026-12-29",
-   "source": "Sourcing Journal",
    "topic": "General",
    "tone": "neutral"
   },
@@ -1287,28 +1263,52 @@
    "tone": "neutral"
   },
   {
-   "title": "AI model picks top 6 stocks to own in 2027",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/ai-model-picks-top-6-152932072.html",
-   "date": "2026-12-28",
-   "source": "Investing.com",
-   "topic": "General",
-   "tone": "good"
-  },
-  {
-   "title": "3 Dividend-Paying Stocks From the Railroad Industry You Can Count on",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/3-dividend-paying-stocks-railroad-152300281.html",
-   "date": "2026-12-28",
-   "source": "Zacks",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "The Zacks Analyst Blog Highlights NextEra, Union Pacific, Lockheed Martin, Smith-Midland and Solesence",
    "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-nextera-061500774.html",
    "date": "2026-12-28",
    "source": "Zacks",
    "topic": "Analysts",
    "tone": "neutral"
+  },
+  {
+   "title": "Top Stock Reports for NextEra Energy, Union Pacific & Lockheed Martin",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/top-stock-reports-nextera-energy-183100154.html",
+   "date": "2026-12-24",
+   "source": "Zacks",
+   "topic": "General",
+   "tone": "good"
+  },
+  {
+   "title": "Better Dividend Stock for Retirees: Cummins vs. Union Pacific",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/better-dividend-stock-retirees-cummins-110658444.html",
+   "date": "2026-12-24",
+   "source": "TIKR",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Union Pacific fumbles latest STB directives for Norfolk Southern merger",
+   "link": "https://finance.yahoo.com/economy/policy/articles/union-pacific-fumbles-latest-stb-180200834.html",
+   "date": "2026-12-23",
+   "source": "Supply Chain Dive",
+   "topic": "Deals",
+   "tone": "neutral"
+  },
+  {
+   "title": "Plans for Union Pacific\u2019s 2,040-acre, 24M sf Houston-area industrial park advance",
+   "link": "https://finance.yahoo.com/real-estate/articles/plans-union-pacific-2-040-204036069.html",
+   "date": "2026-12-21",
+   "source": "The Real Deal",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "STB orders Union Pacific to complete probe into CEO\u2019s retaliation threats",
+   "link": "https://finance.yahoo.com/economy/policy/articles/stb-orders-union-pacific-complete-143333539.html",
+   "date": "2026-12-21",
+   "source": "FreightWaves",
+   "topic": "Legal trouble",
+   "tone": "bad"
   }
  ],
  "moves": [

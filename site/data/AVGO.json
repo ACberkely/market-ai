@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Technology",
   "industry": "Semiconductors",
-  "market_cap": 1882566557696,
+  "market_cap": 1883451555840,
   "does": "Broadcom Inc. designs, develops, and supplies various semiconductor devices and infrastructure software solutions internationally. It operates through Semiconductor Solutions and Infrastructure Software segments.",
   "currency": "USD",
   "price": 397.98
@@ -14,10 +14,10 @@
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 22.8,
+  "direction_ai": 22.7,
   "direction_simple": 19.2,
   "calmest_said": 17.9,
-  "calmest_happened": 37.4,
+  "calmest_happened": 38.0,
   "riskiest_said": 46.8,
   "riskiest_happened": 49.2,
   "ai_money": 4169,
@@ -1255,36 +1255,12 @@
    "tone": "neutral"
   },
   {
-   "title": "Nvidia\u2019s AI Chip Dominance Faces a 2027 Inference Test",
-   "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-ai-chip-dominance-faces-201532121.html",
-   "date": "2026-12-30",
-   "source": "24/7 Wall St.",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "Michael Burry Swapped His NVIDIA Calls for Broadcom Last Week. Broadcom Has Climbed 26% in a Month, While NVIDIA Is Falling 3% Today",
    "link": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-swapped-nvidia-calls-195632474.html",
    "date": "2026-12-30",
    "source": "24/7 Wall St.",
    "topic": "General",
    "tone": "neutral"
-  },
-  {
-   "title": "Don\u2019t wait: Buy these stocks before a 10\u201315% rally",
-   "link": "https://finance.yahoo.com/video/don-t-wait-buy-stocks-194119035.html",
-   "date": "2026-12-30",
-   "source": " TheStreet",
-   "topic": "General",
-   "tone": "good"
-  },
-  {
-   "title": "Sector Update: Tech Stocks Fall Wednesday Afternoon",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-fall-wednesday-183700935.html",
-   "date": "2026-12-30",
-   "source": "MT Newswires",
-   "topic": "General",
-   "tone": "bad"
   },
   {
    "title": "Broadcom Will Lend Oracle $15.7 Billion to Buy Broadcom\u2019s Own Chips",
@@ -1303,10 +1279,34 @@
    "tone": "neutral"
   },
   {
-   "title": "Stock market factors are converging for a 'sloppier mess' in 2027, strategist warns",
-   "link": "https://finance.yahoo.com/markets/article/stock-market-factors-are-converging-for-a-sloppier-mess-in-2027-strategist-warns-181153852.html",
+   "title": "Oracle Eyes $15.7 Billion Broadcom Loan for OpenAI Chips",
+   "link": "https://finance.yahoo.com/technology/ai/articles/oracle-eyes-15-7-billion-181105679.html",
    "date": "2026-12-30",
-   "source": "Yahoo Finance",
+   "source": "GuruFocus.com",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Broadcom-Oracle Chip Financing Deal May Add Pressure on Nvidia, Wedbush Says",
+   "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-oracle-chip-financing-deal-171117014.html",
+   "date": "2026-12-30",
+   "source": "MT Newswires",
+   "topic": "Deals",
+   "tone": "neutral"
+  },
+  {
+   "title": "Nvidia, Micron or Broadcom: Where Would $1,000 Go the Furthest?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-micron-broadcom-where-1-170310654.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Why this strategist favors Nvidia and Broadcom despite tech fears",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/why-strategist-favors-nvidia-broadcom-162500448.html",
+   "date": "2026-12-30",
+   "source": "TheStreet",
    "topic": "General",
    "tone": "bad"
   }

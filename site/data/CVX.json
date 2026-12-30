@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Energy",
   "industry": "Oil & Gas Integrated",
-  "market_cap": 416387792896,
+  "market_cap": 416095076352,
   "does": "Chevron Corporation, through its subsidiaries, engages in the integrated energy and chemicals operations. It operates through Upstream and Downstream segments.",
   "currency": "USD",
   "price": 215.13
@@ -14,13 +14,13 @@
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 27.5,
+  "direction_ai": 27.0,
   "direction_simple": 30.1,
   "calmest_said": 13.9,
   "calmest_happened": 23.5,
   "riskiest_said": 38.8,
   "riskiest_happened": 34.6,
-  "ai_money": 1274,
+  "ai_money": 1287,
   "hold_money": 1557
  },
  "forecasts": [
@@ -579,7 +579,7 @@
    ],
    [
     "2023-12-31",
-    -17.4
+    -17.5
    ],
    [
     "2024-01-07",
@@ -1255,46 +1255,6 @@
    "tone": "neutral"
   },
   {
-   "title": "Are Current Oil Prices Still Favorable for EOG Resources' Operations?",
-   "link": "https://finance.yahoo.com/energy/articles/current-oil-prices-still-favorable-134500123.html",
-   "date": "2026-12-30",
-   "source": "Zacks",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "3 Oil Stocks to Watch as Investors Weigh Crude Price Risks for 2027",
-   "link": "https://finance.yahoo.com/energy/articles/3-oil-stocks-watch-investors-134200408.html",
-   "date": "2026-12-30",
-   "source": "Zacks",
-   "topic": "General",
-   "tone": "bad"
-  },
-  {
-   "title": "ExxonMobil's Fuel Profit Isn't All From The Shortage",
-   "link": "https://finance.yahoo.com/energy/articles/exxonmobils-fuel-profit-isnt-shortage-124511510.html",
-   "date": "2026-12-30",
-   "source": "Trefis",
-   "topic": "Earnings",
-   "tone": "neutral"
-  },
-  {
-   "title": "Can Repsol's Completed Buyback Sustain Its Shareholder Returns?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/repsols-completed-buyback-sustain-shareholder-122400717.html",
-   "date": "2026-12-30",
-   "source": "Zacks",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Is Repsol a Buy as Its Low Valuation Meets Earnings Risks?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/repsol-buy-low-valuation-meets-114300762.html",
-   "date": "2026-12-30",
-   "source": "Zacks",
-   "topic": "Earnings",
-   "tone": "bad"
-  },
-  {
    "title": "The Best Reason Not to Sell Dad\u2019s Old Chevron Stock Disappears the Day You Inherit It",
    "link": "https://finance.yahoo.com/markets/stocks/articles/best-reason-not-sell-dad-092732460.html",
    "date": "2026-12-30",
@@ -1308,6 +1268,46 @@
    "date": "2026-12-30",
    "source": "Simply Wall St.",
    "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Jensen Huang Takes His Own Phone to China. Chevron's CEO Won't: His Devices Come Back Loaded With Unknown Software",
+   "link": "https://finance.yahoo.com/technology/articles/jensen-huang-takes-own-phone-213006685.html",
+   "date": "2026-12-29",
+   "source": "Benzinga",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Trump\u2019s Energy Secretary Sees Gas \u201cWell Below $3 a Gallon.\u201d That\u2019s a Squeeze on Exxon and Chevron",
+   "link": "https://finance.yahoo.com/energy/articles/trump-energy-secretary-sees-gas-133724960.html",
+   "date": "2026-12-29",
+   "source": "TIKR",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Chevron Owners Are Watching The Wrong Price",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/chevron-owners-watching-wrong-price-132524607.html",
+   "date": "2026-12-29",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "How Much Chevron Stock Is Too Much?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/much-chevron-stock-too-much-145505174.html",
+   "date": "2026-12-28",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Chevron Stock And Other Oil Giants With More Ways To Profit From Crude",
+   "link": "https://finance.yahoo.com/energy/articles/chevron-stock-other-oil-giants-120650733.html",
+   "date": "2026-12-28",
+   "source": "Simply Wall St.",
+   "topic": "Earnings",
    "tone": "neutral"
   }
  ],

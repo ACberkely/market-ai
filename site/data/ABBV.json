@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Healthcare",
   "industry": "Drug Manufacturers - General",
-  "market_cap": 516974739456,
+  "market_cap": 516727242752,
   "does": "AbbVie Inc., a research-based biopharmaceutical company, engages in the research and development, manufacturing, commercializing, and sale of medicines and therapies worldwide.",
   "currency": "USD",
   "price": 295.04
@@ -1215,7 +1215,7 @@
   "profit_growth": 2282.1,
   "margin": 15.7,
   "debt": null,
-  "pe": 50.3,
+  "pe": 50.2,
   "next_pe": 18.0,
   "target": 318.64,
   "analysts": 28.0,
@@ -1231,14 +1231,6 @@
  },
  "news": [
   {
-   "title": "3 Dividend Pharma Stocks for 2027 With Income and Pipeline Potential",
-   "link": "https://finance.yahoo.com/healthcare/articles/3-dividend-pharma-stocks-2027-155400656.html",
-   "date": "2026-12-30",
-   "source": "Zacks",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "Should You Sell AbbVie Stock Or Hold It?",
    "link": "https://finance.yahoo.com/markets/stocks/articles/sell-abbvie-stock-hold-143038016.html",
    "date": "2026-12-30",
@@ -1247,41 +1239,9 @@
    "tone": "neutral"
   },
   {
-   "title": "Good news, Gen Z: One-third of employers plan to hire more entry-level talent in 2027\u2014and only 1% are planning to replace jobs with AI",
-   "link": "https://finance.yahoo.com/economy/articles/good-news-gen-z-one-132100802.html",
-   "date": "2026-12-30",
-   "source": "Fortune",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "Bristol Myers Pays an 80% Bigger Dividend Yield but AbbVie Just Raised Its Payout 6 Times as Fast",
    "link": "https://finance.yahoo.com/markets/stocks/articles/bristol-myers-pays-80-bigger-131824553.html",
    "date": "2026-12-30",
-   "source": "24/7 Wall St.",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Viking Stock's Cash Won't Protect Your Shares",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/viking-stocks-cash-wont-protect-123534101.html",
-   "date": "2026-12-30",
-   "source": "Trefis",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Merck's Cancer Drug Loses Its Patent In 2028. Sell?",
-   "link": "https://finance.yahoo.com/healthcare/articles/mercks-cancer-drug-loses-patent-163506369.html",
-   "date": "2026-12-29",
-   "source": "Trefis",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Want Over $12,000 in Passive Income? Invest $100,000 Into These 4 Unstoppable Dividend Giants.",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/want-over-12-000-passive-133232094.html",
-   "date": "2026-12-29",
    "source": "24/7 Wall St.",
    "topic": "General",
    "tone": "neutral"
@@ -1307,6 +1267,46 @@
    "link": "https://finance.yahoo.com/healthcare/articles/abbvs-recent-move-help-establish-150100840.html",
    "date": "2026-12-28",
    "source": "Zacks",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "AbbVie's $111,000 Dividend Check Still Can't Replace Bonds",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/abbvies-111-000-dividend-check-135506782.html",
+   "date": "2026-12-28",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Weight-Loss Wars Heat Up Ahead Of 2027 \u2014 NVO, LLY, GPCR, ABBV And AMGN Lead Biotech\u2019s Year-End Watchlist",
+   "link": "https://finance.yahoo.com/healthcare/articles/weight-loss-wars-heat-ahead-130810157.html",
+   "date": "2026-12-28",
+   "source": "Stocktwits",
+   "topic": "General",
+   "tone": "bad"
+  },
+  {
+   "title": "The Zacks Analyst Blog Highlights Eli Lilly, AbbVie, Amgen, Biogen and Gilead",
+   "link": "https://finance.yahoo.com/healthcare/articles/zacks-analyst-blog-highlights-eli-061400376.html",
+   "date": "2026-12-28",
+   "source": "Zacks",
+   "topic": "Analysts",
+   "tone": "neutral"
+  },
+  {
+   "title": "AbbVie is up 28% in 2026, with 24 Buys and 1 Sell. Here\u2019s Where The Stock is Headed.",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/abbvie-28-2026-24-buys-133350446.html",
+   "date": "2026-12-27",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Here\u2019s How Many AbbVie Shares You\u2019d Need to Own to Collect $10,000 in Yearly Dividends",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/many-abbvie-shares-d-own-202002876.html",
+   "date": "2026-12-26",
+   "source": "Motley Fool",
    "topic": "General",
    "tone": "neutral"
   }

@@ -5,7 +5,7 @@
   "kind": "EQUITY",
   "sector": "Technology",
   "industry": "Semiconductors",
-  "market_cap": 3271680065536,
+  "market_cap": 3274802462720,
   "does": "NVIDIA Corporation operates as a data center scale AI infrastructure company in the United States, Taiwan, China, Hong Kong, Europe, and internationally. It operates through Compute & Networking, and Graphics segments.",
   "currency": "USD",
   "price": 140.11
@@ -14,13 +14,13 @@
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 23.8,
+  "direction_ai": 23.7,
   "direction_simple": 24.1,
   "calmest_said": 17.8,
   "calmest_happened": 24.6,
   "riskiest_said": 53.2,
   "riskiest_happened": 52.0,
-  "ai_money": 1533,
+  "ai_money": 1553,
   "hold_money": 1786
  },
  "forecasts": [
@@ -1215,7 +1215,7 @@
   "profit_growth": 107.7,
   "margin": 62.5,
   "debt": 15.0,
-  "pe": 14.6,
+  "pe": 14.7,
   "next_pe": 8.2,
   "target": 231.9,
   "analysts": 59.0,
@@ -1231,22 +1231,6 @@
  },
  "news": [
   {
-   "title": "In a record year for inflows, who were 2026's biggest ETF winners?",
-   "link": "https://finance.yahoo.com/video/in-a-record-year-for-inflows-who-were-2026s-biggest-etf-winners-142053913.html",
-   "date": "2026-12-30",
-   "source": "Yahoo Finance Video",
-   "topic": "General",
-   "tone": "good"
-  },
-  {
-   "title": "Broadcom reportedly lending Oracle $15.7B to buy OpenAI chips",
-   "link": "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html",
-   "date": "2026-12-30",
-   "source": "Yahoo Finance Video",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
    "title": "Broadcom, not Nvidia, is financing Oracle's $15.7 billion AI chip deal: Report",
    "link": "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html",
    "date": "2026-12-30",
@@ -1255,34 +1239,18 @@
    "tone": "neutral"
   },
   {
+   "title": "Nvidia vs. SpaceX: My Prediction Is That a $10,000 Investment in This Stock Will Be Worth More by Year-End 2027",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-vs-spacex-prediction-10-202002741.html",
+   "date": "2026-12-30",
+   "source": "Motley Fool",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
    "title": "Nvidia\u2019s AI Chip Dominance Faces a 2027 Inference Test",
    "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-ai-chip-dominance-faces-201532121.html",
    "date": "2026-12-30",
    "source": "24/7 Wall St.",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Orr\u00f6n Energy Secures a Slice of Germany\u2019s Power Bottleneck",
-   "link": "https://finance.yahoo.com/energy/articles/orr-n-energy-secures-slice-201322262.html",
-   "date": "2026-12-30",
-   "source": "Moby",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "ASML's Last Regular Stock Split Was in 2000. Here's Whether I Expect Another in 2027.",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/asmls-last-regular-stock-split-200101899.html",
-   "date": "2026-12-30",
-   "source": "Motley Fool",
-   "topic": "General",
-   "tone": "neutral"
-  },
-  {
-   "title": "Plug Power Has Lost Nearly All of Its Value From the Peak. Here's the 2027 Number That Would Show the Turnaround Is Real.",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/plug-power-lost-nearly-value-200101875.html",
-   "date": "2026-12-30",
-   "source": "Motley Fool",
    "topic": "General",
    "tone": "neutral"
   },
@@ -1295,18 +1263,50 @@
    "tone": "neutral"
   },
   {
-   "title": "Why Okta Stock Rallied on Wednesday",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/why-okta-stock-rallied-wednesday-195149946.html",
+   "title": "AMD Stock Has Beaten Nvidia Stock This Year. Can It Crush Its Rival Once Again in 2027?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/amd-stock-beaten-nvidia-stock-194200084.html",
    "date": "2026-12-30",
    "source": "Motley Fool",
    "topic": "General",
    "tone": "neutral"
   },
   {
-   "title": "This AI Infrastructure Company Is Betting on Light to Solve a Growing Data Center Problem",
-   "link": "https://finance.yahoo.com/technology/ai/articles/ai-infrastructure-company-betting-light-194200539.html",
+   "title": "Nvidia (NVDA) Rose $39.52 a Share When Jensen Huang Returned as CEO, Then Gave Back $30.12",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-rose-39-52-190036802.html",
    "date": "2026-12-30",
-   "source": "Motley Fool",
+   "source": "Insider Monkey",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Nvidia Just Hit a Reality Check: Backlog vs. Circular AI Funding in 2027",
+   "link": "https://finance.yahoo.com/video/nvidia-just-hit-reality-check-182537812.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "The China Bill \u201cStops Almost Any Export of Any Advanced Microchip.\u201d Nvidia Holders Should Model China at Zero",
+   "link": "https://finance.yahoo.com/technology/ai/articles/china-bill-stops-almost-export-182435075.html",
+   "date": "2026-12-30",
+   "source": "TIKR",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Broadcom Could Lend Oracle $15.7 Billion for OpenAI's Nvidia Rival",
+   "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-could-lend-oracle-15-181551924.html",
+   "date": "2026-12-30",
+   "source": "GuruFocus.com",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Nvidia\u2019s AI dominance will be tested as Jensen Huang battles mounting political troubles",
+   "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-ai-dominance-tested-jensen-181130015.html",
+   "date": "2026-12-30",
+   "source": "NY Post",
    "topic": "General",
    "tone": "neutral"
   }
