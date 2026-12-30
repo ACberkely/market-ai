@@ -6,19 +6,15 @@
   "sector": null,
   "industry": null,
   "market_cap": null,
-  "pe": 22.089924,
+  "does": "The trust seeks to achieve its investment objective by holding a portfolio of the common stocks that are included in the index (the \u201cPortfolio\u201d), with the weight of each stock in the Portfolio substantially corresponding to the weight of such stock in the index.",
   "currency": "USD",
-  "price": 736.27,
-  "year_high": 779.09,
-  "year_low": 631.97,
-  "year_change": 7.0,
-  "typical_move": 0.52
+  "price": 736.27
  },
  "scores": {
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 28.7,
+  "direction_ai": 29.0,
   "direction_simple": 23.8,
   "calmest_said": 9.7,
   "calmest_happened": 10.1,
@@ -1284,44 +1280,96 @@
   "pe": 22.1,
   "next_pe": null,
   "target": null,
-  "analysts": null
+  "analysts": null,
+  "next_report": null,
+  "looks": {
+   "trend": "good",
+   "price": "ok",
+   "risk": "good"
+  }
  },
- "plan": {
-  "made": "2026-12-29",
-  "share": 65,
-  "limit": 80,
-  "swing": 15.8,
-  "test": {
-   "starts": 155,
-   "from": "2013-02-01",
-   "to": "2026-12-29",
-   "plan": {
-    "bad": -5.7,
-    "middle": 6.6,
-    "good": 13.7,
-    "worst": -14.0,
-    "lost": 23,
-    "fall": -5.9,
-    "worst_fall": -15.2
-   },
-   "hold": {
-    "bad": -1.1,
-    "middle": 15.7,
-    "good": 29.1,
-    "worst": -19.0,
-    "lost": 12,
-    "fall": -10.1,
-    "worst_fall": -33.7
-   },
-   "stopped": 26
+ "news": [
+  {
+   "title": "The 10-Year Treasury Yield Is Above 5% and Morgan Stanley Has a Warning for Stock Investors",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/10-treasury-yield-above-5-181739881.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "bad"
   },
-  "aim": 10,
-  "stop": 10,
-  "through": "2026-12-29",
-  "price": 736.27,
-  "average200": 737.77,
-  "rising": true
- },
+  {
+   "title": "Eaton Has a $20 Billion Backlog and Its Worst Quarter in a Decade",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/eaton-20-billion-backlog-worst-180207197.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "Earnings",
+   "tone": "neutral"
+  },
+  {
+   "title": "4 S&P 500 Consumer Staples Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/4-p-500-consumer-staples-165649226.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Hormel Is The Second Highest-Yielding Dividend Aristocrat: Here\u2019s What $5,000 Invested 10 Years Ago Is Worth Now",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/hormel-second-highest-yielding-dividend-163042776.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "US Stock Market Santa Rally Hopes Struggle Ahead Of Fed Minutes \u2013 Bitcoin Tracks First Gain In 5 Sessions, Oil Falls On High Inventory Build",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-santa-rally-160808223.html",
+   "date": "2026-12-30",
+   "source": "Stocktwits",
+   "topic": "General",
+   "tone": "good"
+  },
+  {
+   "title": "The Saudi Prince Who Got Rich on Citi Is Selling Citi Stock",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/saudi-prince-got-rich-citi-154241826.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dow-p-145040414.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Should You Wait For The Fed Before Buying Stocks? A Month\u2019s Wait Cost $1,460 Per $100,000",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/wait-fed-buying-stocks-month-144527526.html",
+   "date": "2026-12-30",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Trainers Earn $47,160. NFL Stars Earn Millions. Will AI Split Office Pay Too?",
+   "link": "https://finance.yahoo.com/economy/articles/trainers-earn-47-160-nfl-144007715.html",
+   "date": "2026-12-30",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "3 Ways AI Could Change Our Minds By 2040. Which Is Likely?",
+   "link": "https://finance.yahoo.com/technology/ai/articles/3-ways-ai-could-change-143532033.html",
+   "date": "2026-12-30",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  }
+ ],
  "moves": [
   [
    "2026-10-05",

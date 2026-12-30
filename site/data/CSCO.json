@@ -5,26 +5,22 @@
   "kind": "EQUITY",
   "sector": "Technology",
   "industry": "Communication Equipment",
-  "market_cap": 539050901504,
-  "pe": 36.36436,
+  "market_cap": 539346599936,
+  "does": "Cisco Systems, Inc. designs, develops, and sells technologies to power, help, secure, and draw insights from the internet in the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and China.",
   "currency": "USD",
-  "price": 134.95,
-  "year_high": 134.95,
-  "year_low": 73.35,
-  "year_change": 73.5,
-  "typical_move": 1.25
+  "price": 134.95
  },
  "scores": {
   "from": "2024-02-23",
   "to": "2026-12-28",
   "days": 714,
-  "direction_ai": 27.3,
+  "direction_ai": 27.0,
   "direction_simple": 22.7,
   "calmest_said": 12.1,
   "calmest_happened": 14.0,
-  "riskiest_said": 43.4,
+  "riskiest_said": 43.5,
   "riskiest_happened": 46.4,
-  "ai_money": 2565,
+  "ai_money": 2658,
   "hold_money": 2957
  },
  "forecasts": [
@@ -1284,44 +1280,99 @@
   "pe": 36.4,
   "next_pe": 22.6,
   "target": 129.04,
-  "analysts": 24.0
+  "analysts": 24.0,
+  "next_report": "2027-02-10",
+  "looks": {
+   "trend": "good",
+   "market": "good",
+   "growth": "good",
+   "profit": "good",
+   "price": "ok",
+   "risk": "bad"
+  }
  },
- "plan": {
-  "made": "2026-12-29",
-  "share": 25,
-  "limit": 60,
-  "swing": 39.9,
-  "test": {
-   "starts": 155,
-   "from": "2013-02-01",
-   "to": "2026-12-29",
-   "plan": {
-    "bad": -4.5,
-    "middle": 5.0,
-    "good": 18.7,
-    "worst": -7.8,
-    "lost": 25,
-    "fall": -6.4,
-    "worst_fall": -13.2
-   },
-   "hold": {
-    "bad": -10.1,
-    "middle": 17.0,
-    "good": 41.7,
-    "worst": -28.3,
-    "lost": 22,
-    "fall": -17.5,
-    "worst_fall": -42.0
-   },
-   "stopped": 12
+ "news": [
+  {
+   "title": "Cisco Stock Hits Record High \u2013 Is More Upside Ahead in 2027?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-stock-hits-record-high-182900248.html",
+   "date": "2026-12-30",
+   "source": "TipRanks",
+   "topic": "General",
+   "tone": "good"
   },
-  "aim": 10,
-  "stop": 10,
-  "through": "2026-12-29",
-  "price": 134.95,
-  "average200": 107.21,
-  "rising": true
- },
+  {
+   "title": "Cisco Earns Top Dow Stock of 2026 Status, By Far",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-earns-top-dow-stock-180732902.html",
+   "date": "2026-12-30",
+   "source": "Schaeffer's Investment Research",
+   "topic": "General",
+   "tone": "good"
+  },
+  {
+   "title": "Cisco Systems Just Hit a New All-Time High. Is the Stock a Buy for 2027?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-systems-just-hit-time-172402580.html",
+   "date": "2026-12-30",
+   "source": "Motley Fool",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Arista Stock Prices In Growth Management Expects To Slow",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/arista-stock-prices-growth-management-164008061.html",
+   "date": "2026-12-30",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Cisco Stock Leads a Surprising Wall Street Shift for 2027",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-stock-leads-surprising-wall-153232546.html",
+   "date": "2026-12-30",
+   "source": "GuruFocus.com",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Cisco Stock Finally Beat Its Dot-Com Peak\u2026 Sort Of",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-stock-finally-beat-dot-150820818.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "good"
+  },
+  {
+   "title": "Cybersecurity Stocks Rise After Alphabet Discloses Google Gemini Breach",
+   "link": "https://finance.yahoo.com/technology/ai/articles/cybersecurity-stocks-rise-alphabet-discloses-150744207.html",
+   "date": "2026-12-30",
+   "source": "MT Newswires",
+   "topic": "General",
+   "tone": "good"
+  },
+  {
+   "title": "Musk: SpaceX Has \u201cPlenty of Excess Compute\u201d; the Bottleneck Is NVLink and Ethernet. That\u2019s Where Nvidia\u2019s Next Edge Is",
+   "link": "https://finance.yahoo.com/technology/ai/articles/musk-spacex-plenty-excess-compute-130632432.html",
+   "date": "2026-12-30",
+   "source": "TIKR",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Cybersecurity stocks\u2019 2027 upside potential: Biggest names compared",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cybersecurity-stocks-2027-upside-potential-125645088.html",
+   "date": "2026-12-30",
+   "source": "Investing.com",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "How Far Could Broadcom Stock Fall Next Year?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/far-could-broadcom-stock-fall-124009411.html",
+   "date": "2026-12-30",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "bad"
+  }
+ ],
  "moves": [
   [
    "2026-10-05",
