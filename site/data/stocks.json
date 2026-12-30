@@ -13,5 +13,80 @@
   "ticker": "SPY",
   "name": "State Street SPDR S&P 500 ETF Trust",
   "file": "SPY.json"
+ },
+ {
+  "ticker": "VTI",
+  "name": "Vanguard Morningstar Total Stock Market ETF",
+  "file": "VTI.json"
+ },
+ {
+  "ticker": "VEU",
+  "name": "Vanguard FTSE All-World ex-US Index Fund ETF Shares",
+  "file": "VEU.json"
+ },
+ {
+  "ticker": "COP",
+  "name": "ConocoPhillips",
+  "file": "COP.json"
+ },
+ {
+  "ticker": "CVX",
+  "name": "Chevron Corporation",
+  "file": "CVX.json"
+ },
+ {
+  "ticker": "V",
+  "name": "Visa Inc.",
+  "file": "V.json"
+ },
+ {
+  "ticker": "AVGO",
+  "name": "Broadcom Inc.",
+  "file": "AVGO.json"
+ },
+ {
+  "ticker": "UNP",
+  "name": "Union Pacific Corporation",
+  "file": "UNP.json"
+ },
+ {
+  "ticker": "NVDA",
+  "name": "NVIDIA Corporation",
+  "file": "NVDA.json"
+ },
+ {
+  "ticker": "LLY",
+  "name": "Eli Lilly and Company",
+  "file": "LLY.json"
+ },
+ {
+  "ticker": "SO",
+  "name": "The Southern Company",
+  "file": "SO.json"
+ },
+ {
+  "ticker": "ABBV",
+  "name": "AbbVie Inc.",
+  "file": "ABBV.json"
+ },
+ {
+  "ticker": "BND",
+  "name": "Vanguard Total Bond Market Index Fund ETF Shares",
+  "file": "BND.json"
+ },
+ {
+  "ticker": "BSV",
+  "name": "Vanguard Short-Term Bond Index Fund ETF Shares",
+  "file": "BSV.json"
+ },
+ {
+  "ticker": "TIP",
+  "name": "iShares TIPS Bond ETF",
+  "file": "TIP.json"
+ },
+ {
+  "ticker": "GLD",
+  "name": "SPDR Gold Shares",
+  "file": "GLD.json"
  }
 ]

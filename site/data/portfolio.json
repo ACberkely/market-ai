@@ -1,0 +1,266 @@
+{
+ "made": "2026-12-29",
+ "money": 20000000,
+ "compared": 41,
+ "parts": [
+  {
+   "key": "us",
+   "name": "US stocks",
+   "share": 30,
+   "why": "The main engine for growth. One fund owns thousands of US companies.",
+   "holdings": [
+    {
+     "ticker": "VTI",
+     "name": "Vanguard Total Stock Market",
+     "share": 30,
+     "price": 362.76
+    }
+   ]
+  },
+  {
+   "key": "world",
+   "name": "Stocks outside the US",
+   "share": 15,
+   "why": "So the plan doesn't depend on one country.",
+   "holdings": [
+    {
+     "ticker": "VEU",
+     "name": "Vanguard FTSE All-World ex-US",
+     "share": 15,
+     "price": 76.37
+    }
+   ]
+  },
+  {
+   "key": "picks",
+   "name": "10 picked companies",
+   "share": 15,
+   "why": "The part that uses this site's numbers. It's small, because picking companies is hard.",
+   "holdings": [
+    {
+     "ticker": "COP",
+     "name": "ConocoPhillips",
+     "sector": "Energy",
+     "price": 139.56,
+     "year": 55.0,
+     "swing": 31.5,
+     "growth": 29.3,
+     "margin": 16.8,
+     "next_pe": 12.5,
+     "score": 71,
+     "share": 1.5
+    },
+    {
+     "ticker": "CVX",
+     "name": "Chevron Corporation",
+     "sector": "Energy",
+     "price": 215.13,
+     "year": 47.7,
+     "swing": 25.6,
+     "growth": 34.8,
+     "margin": 11.9,
+     "next_pe": 13.1,
+     "score": 70,
+     "share": 1.5
+    },
+    {
+     "ticker": "V",
+     "name": "Visa Inc.",
+     "sector": "Financial Services",
+     "price": 446.89,
+     "year": 27.0,
+     "swing": 22.8,
+     "growth": 13.2,
+     "margin": 51.2,
+     "next_pe": 25.8,
+     "score": 69,
+     "share": 1.5
+    },
+    {
+     "ticker": "AVGO",
+     "name": "Broadcom Inc.",
+     "sector": "Technology",
+     "price": 397.98,
+     "year": 14.7,
+     "swing": 49.7,
+     "growth": 96.7,
+     "margin": 42.7,
+     "next_pe": 12.8,
+     "score": 67,
+     "share": 1.5
+    },
+    {
+     "ticker": "UNP",
+     "name": "Union Pacific Corporation",
+     "sector": "Industrials",
+     "price": 293.47,
+     "year": 27.6,
+     "swing": 23.6,
+     "growth": 15.3,
+     "margin": 28.9,
+     "next_pe": 20.1,
+     "score": 67,
+     "share": 1.5
+    },
+    {
+     "ticker": "JPM",
+     "name": "JPMorgan Chase & Co.",
+     "sector": "Financial Services",
+     "price": 311.19,
+     "year": -2.0,
+     "swing": 22.7,
+     "growth": 10.2,
+     "margin": 34.6,
+     "next_pe": 12.0,
+     "score": 63,
+     "share": 1.5
+    },
+    {
+     "ticker": "NVDA",
+     "name": "NVIDIA Corporation",
+     "sector": "Technology",
+     "price": 140.11,
+     "year": -25.3,
+     "swing": 54.9,
+     "growth": 103.2,
+     "margin": 62.5,
+     "next_pe": 8.2,
+     "score": 61,
+     "share": 1.5
+    },
+    {
+     "ticker": "LLY",
+     "name": "Eli Lilly and Company",
+     "sector": "Healthcare",
+     "price": 1350.39,
+     "year": 25.9,
+     "swing": 35.1,
+     "growth": 38.6,
+     "margin": 31.9,
+     "next_pe": 26.3,
+     "score": 60,
+     "share": 1.5
+    },
+    {
+     "ticker": "SO",
+     "name": "The Southern Company",
+     "sector": "Utilities",
+     "price": 94.09,
+     "year": 11.0,
+     "swing": 17.6,
+     "growth": 13.0,
+     "margin": 16.0,
+     "next_pe": 18.8,
+     "score": 60,
+     "share": 1.5
+    },
+    {
+     "ticker": "ABBV",
+     "name": "AbbVie Inc.",
+     "sector": "Healthcare",
+     "price": 295.04,
+     "year": 31.6,
+     "swing": 25.2,
+     "growth": 10.3,
+     "margin": 15.7,
+     "next_pe": 18.0,
+     "score": 59,
+     "share": 1.5
+    }
+   ]
+  },
+  {
+   "key": "bonds",
+   "name": "US bonds",
+   "share": 10,
+   "why": "Steady interest. They often help when the economy slows down.",
+   "holdings": [
+    {
+     "ticker": "BND",
+     "name": "Vanguard Total Bond Market",
+     "share": 10,
+     "price": 70.66
+    }
+   ]
+  },
+  {
+   "key": "short",
+   "name": "Short-term bonds",
+   "share": 10,
+   "why": "They lose less than longer bonds if interest rates keep rising.",
+   "holdings": [
+    {
+     "ticker": "BSV",
+     "name": "Vanguard Short-Term Bond",
+     "share": 10,
+     "price": 76.39
+    }
+   ]
+  },
+  {
+   "key": "inflation",
+   "name": "Inflation-protected bonds",
+   "share": 5,
+   "why": "Their value is adjusted when everyday prices go up.",
+   "holdings": [
+    {
+     "ticker": "TIP",
+     "name": "iShares TIPS Bond",
+     "share": 5,
+     "price": 104.04
+    }
+   ]
+  },
+  {
+   "key": "gold",
+   "name": "Gold",
+   "share": 5,
+   "why": "It often moves differently from stocks and bonds.",
+   "holdings": [
+    {
+     "ticker": "GLD",
+     "name": "SPDR Gold Shares",
+     "share": 5,
+     "price": 324.24
+    }
+   ]
+  },
+  {
+   "key": "cash",
+   "name": "Cash that earns interest",
+   "share": 10,
+   "why": "Very short loans to the US government. The safe part, ready for buying after a fall.",
+   "holdings": [
+    {
+     "ticker": "BIL",
+     "name": "SPDR 1-3 Month T-Bill",
+     "share": 10,
+     "price": 91.35
+    }
+   ]
+  }
+ ],
+ "test": {
+  "starts": 224,
+  "from": "2007-05-30",
+  "to": "2026-12-29",
+  "plan": {
+   "worst": -30.9,
+   "bad": -5.0,
+   "middle": 8.8,
+   "good": 18.3,
+   "lost": 17,
+   "fall": -34.1
+  },
+  "stocks": {
+   "worst": -46.2,
+   "bad": -8.8,
+   "middle": 14.9,
+   "good": 30.7,
+   "lost": 19,
+   "fall": -51.8
+  }
+ },
+ "through": "2026-12-29",
+ "swing": 9.6
+}

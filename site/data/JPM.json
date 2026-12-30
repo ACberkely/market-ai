@@ -5,14 +5,10 @@
   "kind": "EQUITY",
   "sector": "Financial Services",
   "industry": "Banks - Diversified",
-  "market_cap": 817868046336,
-  "pe": 12.91852,
+  "market_cap": 819043172352,
+  "does": "JPMorgan Chase & Co. operates as a bank and financial holding company in the United States, rest of North America, Europe, the Middle East, Africa, the Asia Pacific, Latin America, and the Caribbean. It operates in three segments: Consumer & Community Banking, Commercial & Investment Bank, and Asset & Wealth Management.",
   "currency": "USD",
-  "price": 311.19,
-  "year_high": 365.18,
-  "year_low": 282.84,
-  "year_change": -3.9,
-  "typical_move": 0.85
+  "price": 311.19
  },
  "scores": {
   "from": "2024-02-23",
@@ -1284,44 +1280,99 @@
   "pe": 12.9,
   "next_pe": 12.0,
   "target": 369.96,
-  "analysts": 24.0
+  "analysts": 24.0,
+  "next_report": "2027-01-14",
+  "looks": {
+   "trend": "ok",
+   "market": "bad",
+   "growth": "good",
+   "profit": "good",
+   "price": "good",
+   "risk": "ok"
+  }
  },
- "plan": {
-  "made": "2026-12-29",
-  "share": 45,
-  "limit": 60,
-  "swing": 22.7,
-  "test": {
-   "starts": 155,
-   "from": "2013-02-01",
-   "to": "2026-12-29",
-   "plan": {
-    "bad": -6.9,
-    "middle": 5.6,
-    "good": 16.1,
-    "worst": -13.0,
-    "lost": 25,
-    "fall": -6.2,
-    "worst_fall": -18.2
-   },
-   "hold": {
-    "bad": -9.4,
-    "middle": 19.3,
-    "good": 52.3,
-    "worst": -33.7,
-    "lost": 19,
-    "fall": -15.5,
-    "worst_fall": -43.6
-   },
-   "stopped": 25
+ "news": [
+  {
+   "title": "Microsoft\u2019s AI Monetization Push Is Gaining Momentum. Hedge Funds Are Taking Notice",
+   "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-ai-monetization-push-gaining-202211339.html",
+   "date": "2026-12-30",
+   "source": "Insider Monkey",
+   "topic": "General",
+   "tone": "neutral"
   },
-  "aim": 10,
-  "stop": 10,
-  "through": "2026-12-29",
-  "price": 311.19,
-  "average200": 326.37,
-  "rising": false
- },
+  {
+   "title": "UPS Stock Is Up 9 Straight Days While It Fights to Get Its Packages Back",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/ups-stock-9-straight-days-193204517.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "A-Rod\u2019s ex-financial adviser killed herself after turning down tens of millions from JPMorgan in poaching dispute: report",
+   "link": "https://finance.yahoo.com/small-business/articles/rod-ex-financial-adviser-killed-190252755.html",
+   "date": "2026-12-30",
+   "source": "NY Post",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Which Major Bitcoin Price Predictions for 2026 Came Closest to Reality?",
+   "link": "https://finance.yahoo.com/markets/crypto/articles/major-bitcoin-price-predictions-2026-170006367.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Dow Jones Today: What Investors Should Watch in Trading This Morning",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/dow-jones-today-investors-watch-145315307.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Jamie Dimon Blames America\u2019s \u2018Own Stupid Policies\u2019 for Making Starter Homes Unaffordable",
+   "link": "https://finance.yahoo.com/real-estate/articles/jamie-dimon-blames-america-own-144736554.html",
+   "date": "2026-12-30",
+   "source": "24/7 Wall St.",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "$100,000 In American Express Became $474,000 In A Decade",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/100-000-american-express-became-143038575.html",
+   "date": "2026-12-30",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "Can USB's Payments Overhaul Drive Stronger Fee Revenue Growth in 2027?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/usbs-payments-overhaul-drive-stronger-141000804.html",
+   "date": "2026-12-30",
+   "source": "Zacks",
+   "topic": "Earnings",
+   "tone": "neutral"
+  },
+  {
+   "title": "$100,000 In Checking Pays You Almost Nothing. How Much Does Your Bank Make On It?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/100-000-checking-pays-almost-133535636.html",
+   "date": "2026-12-30",
+   "source": "Trefis",
+   "topic": "General",
+   "tone": "neutral"
+  },
+  {
+   "title": "JPMorgan shakes up EMEA mining ratings with top picks for 2027",
+   "link": "https://finance.yahoo.com/markets/commodities/articles/jpmorgan-shakes-emea-mining-ratings-123639545.html",
+   "date": "2026-12-30",
+   "source": "Investing.com",
+   "topic": "Analysts",
+   "tone": "good"
+  }
+ ],
  "moves": [
   [
    "2026-10-05",
