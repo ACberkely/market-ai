@@ -1,5 +1,10 @@
 [
  {
+  "ticker": "CSCO",
+  "name": "Cisco Systems, Inc.",
+  "file": "CSCO.json"
+ },
+ {
   "ticker": "JPM",
   "name": "JPMorgan Chase & Co.",
   "file": "JPM.json"
@@ -8,10 +13,5 @@
   "ticker": "SPY",
   "name": "State Street SPDR S&P 500 ETF Trust",
   "file": "SPY.json"
- },
- {
-  "ticker": "CSCO",
-  "name": "Cisco Systems, Inc.",
-  "file": "CSCO.json"
  }
 ]
