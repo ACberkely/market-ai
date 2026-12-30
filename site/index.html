@@ -103,7 +103,7 @@ dt{font-size:14px;color:var(--soft)}dd{margin:0;font-size:19px;overflow-wrap:bre
 <div id="planbody"><p id="planstatus"></p>
 <div class="money"><label for="budget">Pretend money to plan with</label><input id="budget" type="number" min="1" max="100000000" step="any" inputmode="decimal" value="1000"><span class="soft" id="split"></span></div>
 <table class="steps"><thead><tr><th>Date</th><th>What to do</th><th>In the stock if the trend is up</th><th>If the trend is down</th></tr></thead><tbody id="steps"></tbody></table>
-<small>The trend is up when the price is above its 200-day average. If a date falls on a day the market is closed, use the next open day.</small>
+<small>The trend is up when the price is above its 200-day average. This site counts dividends in that average, so in a close call another chart may disagree. Run the stock again and go by this page. If a date falls on a day the market is closed, use the next open day.</small>
 <div class="two gap"><div><h3>The rules</h3><ol class="rules" id="rules"></ol></div>
 <div><h3>How this plan did in the past</h3><p class="soft" id="pasttext" style="margin-bottom:10px"></p><table id="pasttable"><thead><tr><th>One year of</th><th>The plan</th><th>Buy and hold</th></tr></thead><tbody id="past"></tbody></table><p class="short" id="pastsum" style="margin-top:12px"></p></div></div>
 <p class="soft gap">This is a practice plan for pretend money, not advice for you. Following it with real money could lose money, and in some places selling can mean paying tax. If you're under 18, an adult has to be involved in any real investing.</p></div></div></section>
@@ -278,7 +278,7 @@ function showAnalysis(data) {
     bar.style.width = Math.abs(c) / most * 50 + "%"; push.append(bar); row.append(make("span", y), push, make("span", signed(c))); return row;
   }));
   $("yearsnote").textContent = `${a.through.slice(0, 4)} is counted through ${day(a.through)}.`;
-  $("fallread").textContent = `0% means a new high. Now it's ${pct(a.below_peak)} below its 5-year high.`;
+  $("fallread").textContent = `0% means a new high. ${a.below_peak > -0.05 ? "It's at its 5-year high now." : `Now it's ${pct(a.below_peak)} below its 5-year high.`}`;
   const facts = [["Swing in a year", pct(a.swing), "bigger means riskier"],
     a.beta != null && ["Moves with the market", a.beta.toFixed(2) + " times", "when the S&P 500 moves 1%, it tends to move this many %"],
     ["Worst fall in 5 years", signed(a.worst_fall), "lowest on " + day(a.worst_fall_day)], ["Worst day in 5 years", signed(a.worst_day), day(a.worst_day_date)],
@@ -314,7 +314,7 @@ function showPlan(data) {
   const start = p.progress ? p.progress.started : nextWeekday(p.made), end = later(start, 12), g = p.progress;
   $("plansum").textContent = `Put up to ${p.share}% of the money in ${t}, bought in 3 steps, and keep the other ${100 - p.share}% in cash. The more a stock swings, the smaller its share. ${t} swung about ${pct(p.swing)} a year when the plan was made, and this share aims to keep the whole plan's swings near ${p.aim}%${p.share === p.limit ? `, but never puts more than ${p.limit}% in one ${p.limit > 60 ? "fund" : "company"}` : ""}.`;
   const done = g && g.ended >= end;
-  $("planstatus").textContent = !g ? `The plan starts on ${day(start)}. Right now the trend is ${p.rising ? "up" : "down"}: the last price was ${p.price.toFixed(2)}.`
+  $("planstatus").textContent = !g ? `The plan starts on ${day(start)}. Right now the trend is ${p.rising ? "up" : "down"}${Math.abs(data.analysis.above200) < 1 ? ", but only just" : ""}. The last price was ${p.price.toFixed(2)}.`
     : `${done ? "This plan is finished" : `So far, through ${day(g.ended)}`}: the plan is ${signed(g.change)}, and buying and holding is ${signed(g.hold)}. ${done ? "The next run will make a new plan." : g.stopped ? "The safety stop sold everything, so it's waiting in cash for a rising trend." : `Right now the plan has ${g.share.toFixed(0)}% in ${t}.`}`;
   const draw = () => {
     const all = Math.max(0, Number($("budget").value) || 0), cash = n => n.toLocaleString("en-US", { style: "currency", currency: k.currency.length === 3 ? k.currency.toUpperCase() : "USD", maximumFractionDigits: all < 100 ? 2 : 0 });
