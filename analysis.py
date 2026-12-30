@@ -178,6 +178,8 @@ def read_news(items, ticker, name, fund):
         link = ((item.get("clickThroughUrl") or {}).get("url") or (item.get("canonicalUrl") or {}).get("url") or "")
         if not title or not link.startswith("https://") or title in [n["title"] for n in news]:
             continue
+        if re.search(r"\b(suicide|killed|kills|murder|rape|sexual|assault|shooting)", title, re.I):
+            continue                               # tragic stories aren't market news
         if not fund and not names_company(title, ticker, name):
             continue
         words = title.lower()
